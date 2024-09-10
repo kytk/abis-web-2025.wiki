@@ -53,9 +53,9 @@
 以下からダウンロードしてください。約30GBありますのでダウンロードには時間がかかります。Dropbox Transfer というシステムを利用しています。
 
 
-- [L4N-2204-ABiS-25-20240910.ovaのダウンロード)](準備中)
+- [L4N-2204-ABiS-25-20240910.ovaのダウンロード)](https://www.dropbox.com/t/veoYflIhbbRaiPJ8)
 
-- L4N-2204-ABiS-25-20240910.ovaのmd5値は、`755c2dba2f9ca81f6849387dc1cbbe04` に
+- L4N-2204-ABiS-25-20240910.ovaのmd5値は、`43d6ed95f14c91171726ba418041a1f1` に
 なります。ファイルサイズの検証にお使いください
     - PowerShellから、`Get-FileHash -Algorithm md5 L4N-2204-ABiS-25-20240910.ova` で確認できます
 
@@ -67,7 +67,7 @@
 チュートリアルでは、**VirtualBox 7.0.20以降**の上で Lin4Neuro を動作させます。最新版の Lin4Neuro は、VirtualBox 7.0.20 で最適化されているため、前のバージョンのVirtualBoxを使用の方は必ず7.0.20以降にアップグレードしてください。
 
 - [VirtualBoxのサイト](https://www.virtualbox.org/wiki/Downloads) から、macOS用のVirtualBoxのインストーラーをダウンロードします
-    - 右のリンクから直接インストーラーをダウンロードできます [Intel mac用インストーラー VirtualBox 7.0.20](https://download.virtualbox.org/virtualbox/7.0.20/VirtualBox-7.0.20-159484-OSX.dmg)
+    - 右のリンクから直接インストーラーをダウンロードできます [Intel mac用インストーラー VirtualBox 7.0.20](https://download.virtualbox.org/virtualbox/7.0.20/VirtualBox-7.0.20-163906-OSX.dmg)
 
 - ダウンロードしたインストーラーを用いてVirtualBox 7.0.20 をインストールします
 
@@ -94,7 +94,7 @@
 - 設定を確認したうえで、 **完了** をクリックしてください
 - インポートには10−15分程度かかります。辛抱強くお待ちください
 
-- インポートが終了すると、VirtualBoxのメイン画面に、 **L4N-2204-ABiS** が表示されます。
+- インポートが終了すると、VirtualBoxのメイン画面に、 **L4N-2204-ABiS-25** が表示されます。
 
     ![仮想アプライアンスのインポート3](img/vb7_05.png)
 
