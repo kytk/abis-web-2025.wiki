@@ -355,6 +355,7 @@
 - Intel macとApple siliconでコマンドが異なるので気をつけてください
 
 #### 【Intel mac】
+- Intel mac の方は以下をターミナルにコピペしてください
 
     ```
     cd ~/Downloads
@@ -364,6 +365,7 @@
     ```
 
 #### 【Apple silicon】
+- Apple silicon の方は以下をターミナルにコピペしてください
 
     ```
     cd ~/Downloads
