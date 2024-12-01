@@ -331,8 +331,8 @@
 
 ----
 
-## XQuartz
-- XQuartz は FSLおよびFreeSurfer の実行のために必要です
+## XQuartz 【CPU共通】【バージョン 2.8.2】
+- XQuartz は FreeSurfer の実行のために必要です
 
 ### XQuartzのインストール
 - Homebrewが便利です
@@ -343,19 +343,31 @@
     ```
 
 ### XQuartzの確認
-- FSLおよびFreeSurferが実行されればXQuartzもきちんとインストールされるのでここでは確認しません
+- FreeSurferが実行されればXQuartzもきちんとインストールされるのでここでは確認しません
 
 ----
 
-## FSL (6.0.7.6)
+## FSL 【6.0.7.15】
 ### FSLのインストール
 - 以下をターミナルから実行し、最新のfslinstaller.pyを入手し、実行します。
 - 下の例では、/usr/local/fsl にインストールする設定となっています
+- FSLはイギリスからダウンロードするため、タイムアウトがしばしば発生するので、オプションで再試行する回数をデフォルトの5回から10回まで増やしています
+- Intel macとApple siliconでコマンドが異なるので気をつけてください
 
+#### 【Intel mac】
     ```
     cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/macOS_2023/fslinstaller.py
-    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl
+    curl -O https://www.nemotos.net/l4n-abis/macOS_2025/fslinstaller.py
+    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
+
+    ```
+
+#### 【Apple silicon】
+    ```
+    cd ~/Downloads
+    curl -O https://www.nemotos.net/l4n-abis/macOS_2025/fslinstaller.py
+    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5 \
+     --miniconda https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
 
     ```
 
@@ -369,9 +381,9 @@
 
     ```
 
-- これでFSLが立ち上がればOKです。6.0.7.6のはずです
+- これでFSLが立ち上がればOKです。図は6.0.7.6ですが、実際は6.0.7.15のはずです
 
-    <img src="img/fsl_6.0.7.6.png" width="30%">
+    <img src="img/fsl_6.0.7.6.png" width="25%">
 
 ----
 
