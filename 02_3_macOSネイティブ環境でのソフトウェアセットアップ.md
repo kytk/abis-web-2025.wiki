@@ -355,6 +355,7 @@
 - Intel macとApple siliconでコマンドが異なるので気をつけてください
 
 #### 【Intel mac】
+
     ```
     cd ~/Downloads
     curl -O https://www.nemotos.net/l4n-abis/macOS_2025/fslinstaller.py
@@ -363,6 +364,7 @@
     ```
 
 #### 【Apple silicon】
+
     ```
     cd ~/Downloads
     curl -O https://www.nemotos.net/l4n-abis/macOS_2025/fslinstaller.py
