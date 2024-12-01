@@ -15,26 +15,8 @@
 <a id="anchor1"></a>
 ## 前提条件
 
-- CPUは Intel でも Apple M1/M2/M3 でも問いません
-- ターミナルはデフォルトの zsh でなく bash を使用することとします。ターミナルから以下のようにタイプしてください。
-
-    ```
-    echo $SHELL
-
-    ```
-
-- この結果が、/bin/bash (もしくは/usr/local/bin/bash) でない方は、以下のコマンドをタイプしてください
-
-    ```
-    chsh -s /bin/bash
-
-    ```
-
-- この後、ターミナルを起動し直すと、bashに変わります。確認のためには、`echo $SHELL` を実行し、その結果が /bin/bash であることを確認してください
-
-- この場合、システムレベルの /etc/zshrc (キーバインディング等) や、~/.zshrc.profile にて個人的に設定している内容は反映されなくなるので注意してください
-
-- zsh に戻したい場合は、いつでも `chsh -s /bin/zsh` で zsh に戻すことができます
+- CPUは Intel でも Apple silicon でも問いません
+- ターミナルはデフォルトの zsh を使用します。bashの方は、.zprofileに記載する内容を.bash_profileに記載すると読み替えてください
 
 <a id="anchor2"></a>
 ## インストールが必要なソフトウェア
@@ -44,25 +26,21 @@
 - homebrew
 - Jupyter Notebook (bashとoctaveカーネル含む)
 
-### 2024年1月
+### 2025年1月
 - Octave
 - AlizaMS
 - MRIcroGL
-- Mango
 - tree
-- XQuartz
 - FSL
 
-### 2024年2月
+### 2025年2月
 - FreeSurfer
 - FSL
 - MRtrix3
 - ANTs
 - NODDI toolbox
 
-
-### 2024年3月
-- Matlab
+### 2025年3月
 - SPM
 - CONN
 
@@ -153,11 +131,11 @@
     ```
 
 ### PyDicom, Python-gdcm, dcm2bids, heudiconv, Numpy, Jupyterのインストール
-- 以下のようにしてpydicom, python-gdcm, dcm2bids, heudiconv, numpy をインストールします
+- 以下のようにしてpydicom, python-gdcm, heudiconv, numpy をインストールします
 
     ```
     python3 -m pip install --upgrade pip
-    pip install pydicom python-gdcm dcm2bids heudiconv numpy
+    pip install pydicom python-gdcm heudiconv numpy
 
     ```
 
@@ -183,7 +161,7 @@
 
 ## Octave (バージョン指定なし)
 ### Octaveのインストール
-- Homebrew 経由でインストールするのが簡単です。Homebrew自体のインストールは、https://brew.sh/index_ja をご覧ください
+- Homebrew 経由でインストールするのが簡単です。
 
     ```
     brew install octave
@@ -198,7 +176,7 @@
 
     ```
 
-- GNU Octave, version 8.4.0 と表示されればOKです(バージョンは重要ではありませんので、古くても大丈夫です)
+- GNU Octave, version 9.2.0 と表示されればOKです(バージョンは重要ではありませんので、古くても大丈夫です)
 
 ----
 
@@ -206,7 +184,7 @@
 
 ### AlizaMSのインストール
 - 以下のリンクからインストーラーを入手できます。公式の配布は終了してしまいました
-    - https://www.nemotos.net/l4n-abis/macOS_2023/AlizaMS-1.8.3.dmg
+    - https://www.nemotos.net/l4n-abis/macOS_2025/AlizaMS-1.8.3.dmg
 
 ### AlizaMSの確認
 - アプリケーションから AlizaMS を起動し、以下の画面が出れば大丈夫です
@@ -231,16 +209,11 @@
 
 ----
 
-## dcm2niix (v1.0.20230411)
+## dcm2niix (v1.0.20240202)
 ### dcm2niix のインストール
 - 最新版のdcm2iix は以下のリンクから入手できます
-    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20230411/dcm2niix_macos.zip
-- Safariでダウンロードすると自動でzipが解凍されてdcm2niixができます。これをターミナルから/Applications/dcm2niix に移動します
-    ```
-    mkdir /Applications/dcm2niix
-    cp ~/Downloads/dcm2niix /Applications/dcm2niix
+    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20240202/dcm2niix_macOS.dmg
 
-    ```
 
 ### dcm2niix の確認
 - 以下を実行します
@@ -275,12 +248,12 @@
     v1.0.20230411
     ```
 
-- インストール後、以下のコマンドをターミナルにコピペし、.bash_profileに設定を書き込みます
+- インストール後、以下のコマンドをターミナルにコピペし、.zprofileに設定を書き込みます
 
     ```
-    echo '' >> ~/.bash_profile
-    echo '#dcm2niix' >> ~/.bash_profile
-    echo 'PATH=/Applications/dcm2niix:$PATH' >> ~/.bash_profile
+    echo '' >> ~/.zprofile
+    echo '#dcm2niix' >> ~/.zprofile
+    echo 'PATH=/Applications/dcm2niix:$PATH' >> ~/.zprofile
 
     ```
 
@@ -361,7 +334,7 @@
 
     ```
 
-- インストール完了後、FSLの設定は .bash_profile に記載されます。これが終わったら一度ログアウトし、再びログインします
+- インストール完了後、FSLの設定は .zprofile に記載されます。これが終わったら一度ログアウトし、再びログインします
 
 ### FSLの確認
 - ターミナルから以下をタイプします
@@ -410,12 +383,12 @@
     cd ~/Downloads
     curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_maci64.zip
     unzip ANTS_maci64.zip -d ~/
-    grep '$HOME/ANTS/install/bin' ~/.bash_profile > /dev/null
+    grep '$HOME/ANTS/install/bin' ~/.zprofile > /dev/null
     if [ $? -eq 1 ]; then
-      echo "" >> ~/.bash_profile
-      echo "#ANTs" >> ~/.bash_profile
-      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.bash_profile
-      echo 'export PATH=$PATH:$ANTSPATH' >> ~/.bash_profile
+      echo "" >> ~/.zprofile
+      echo "#ANTs" >> ~/.zprofile
+      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.zprofile
+      echo 'export PATH=$PATH:$ANTSPATH' >> ~/.zprofile
     fi
 
     ```
@@ -426,12 +399,12 @@
     cd ~/Downloads
     curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_arm64.zip
     unzip ANTS_arm64.zip -d ~/
-    grep '$HOME/ANTS/install/bin' ~/.bash_profile > /dev/null
+    grep '$HOME/ANTS/install/bin' ~/.zprofile > /dev/null
     if [ $? -eq 1 ]; then
-      echo "" >> ~/.bash_profile
-      echo "#ANTs" >> ~/.bash_profile
-      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.bash_profile
-      echo 'export PATH=$PATH:$ANTSPATH' >> ~/.bash_profile
+      echo "" >> ~/.zprofile
+      echo "#ANTs" >> ~/.zprofile
+      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.zprofile
+      echo 'export PATH=$PATH:$ANTSPATH' >> ~/.zprofile
     fi
 
     ```
@@ -668,9 +641,9 @@
     cd ~/Downloads
     curl -O https://www.nemotos.net/l4n-abis/macOS_2023/spm12_maci64.zip
     unzip spm12_maci64.zip -d /Applications/
-    echo "" >> ~/.bash_profile
-    echo "# Alias for SPM12" >> ~/.bash_profile
-    echo "alias spm='/Applications/spm12_standalone/run_spm12.sh /Applications/MATLAB/MATLAB_Runtime/R2022b'" >> ~/.bash_profile
+    echo "" >> ~/.zprofile
+    echo "# Alias for SPM12" >> ~/.zprofile
+    echo "alias spm='/Applications/spm12_standalone/run_spm12.sh /Applications/MATLAB/MATLAB_Runtime/R2022b'" >> ~/.zprofile
 
     ```
 
@@ -698,9 +671,9 @@
     curl -O https://www.nemotos.net/l4n-abis/macOS_2023/conn22a_maci64.zip
     [ -d /Applications/conn22a_standalone ] || mkdir /Applications/conn22a_standalone
     unzip conn22a_maci64.zip -d /Applications/conn22a_standalone
-    echo "" >> ~/.bash_profile
-    echo "# Alias for CONN 22.a" >> ~/.bash_profile
-    echo "alias conn='/Applications/conn22a_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2022b'" >> ~/.bash_profile
+    echo "" >> ~/.zprofile
+    echo "# Alias for CONN 22.a" >> ~/.zprofile
+    echo "alias conn='/Applications/conn22a_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2022b'" >> ~/.zprofile
 
     ```
 
