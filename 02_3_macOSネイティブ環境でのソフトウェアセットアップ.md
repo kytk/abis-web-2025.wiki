@@ -9,13 +9,13 @@
 
 - **チュートリアルの準備には、約4-5時間必要となります。時間に十分に余裕をもって準備をされてください。特に、macOS native環境では、想定通りにうまくいかないことも十分考えられます。このため、早めの準備をお願いします。準備なしの参加はできません**
 
-- 本セクションでは、Lin4Neuro を使わずに、macOS native 環境でのチュートリアルのセットアップ方法を記載します。Apple M1/M2/M3 でも対応可能です。ただし、この方法でのセットアップのサポートは限られることをご了承ください(個人個人で環境がかなり異なるためです)。このインストラクションを読んでわからないことが多い方は、ご自身でのセットアップは難しいとお考えいただき、Lin4Neuroでの受講としてください
+- 本セクションでは、Lin4Neuro を使わずに、macOS native 環境でのチュートリアルのセットアップ方法を記載します。Intel mac でも Apple silicon でも対応可能です。ただし、この方法でのセットアップのサポートは限られることをご了承ください(個人個人で環境がかなり異なるためです)
 
 
 <a id="anchor1"></a>
 ## 前提条件
 
-- CPUは Intel でも Apple silicon でも問いません
+- CPUは Intel でも Apple silicon でも問いません。CPUによって対応が異なる場合にはそのように記しますので、ご自身の環境にあわせて対応してください
 - ターミナルはデフォルトの zsh を使用します。bashの方は、.zprofileに記載する内容を.bash_profileに記載すると読み替えてください
 
 <a id="anchor2"></a>
@@ -47,10 +47,10 @@
 <a id="anchor3"></a>
 ## ソフトウェア毎のインストールおよび確認方法
 
-## git (バージョン指定なし)
+## git 【CPU共通】【バージョン指定なし】
 
 ### gitのインストール
-- Command line tools for Xcode のインストールにより git (およびpython3) を使うことが可能となります
+- "Command line tools for Xcode" のインストールにより git (およびpython3) を使うことが可能となります。ターミナルから以下をタイプしてください
 
     ```
     xcode-select --install
@@ -62,12 +62,13 @@
 
     ```
     git --version
+    例: git version 2.39.5 (Apple Git-154)
 
     ```
 
 ----
 
-## Homebrew
+## Homebrew 【CPU共通】【バージョン指定なし】
 ### Homebrewのインストール
 - ターミナルに以下をコピペしてください
 
@@ -93,7 +94,7 @@
 
 ----
 
-## Python3の仮想環境構築
+## Python3の仮想環境構築【CPU共通】【バージョン指定なし】
 ### Python3の仮想環境構築の準備: Anacondaの無効化
 - ターミナルを起動します
 - ターミナルに以下のように、最初に (base) と表示されている方は、Anacondaが有効になっています
@@ -115,7 +116,7 @@
     ユーザ名@ホスト名:~$
     ```
 
-- ホームディレクトリの下に abis を作成し、その下に仮想環境 python-abis を作成します
+- ホームディレクトリの下に abis を作成し、その下に仮想環境 python-abis を作成します（2024年にこの作業をやった方は、下のアップデートのところまで移動してください）
 
     ```
     [ -d ~/abis ] || mkdir ~/abis
@@ -156,10 +157,26 @@
 
     ```
 
+### PyDicom, Python-gdcm, dcm2bids, heudiconv, Numpy, Jupyterのアップデート
+- 2024年のチュートリアルで仮想環境を構築した方は、これをアップデートします
+- ターミナルから以下をタイプしてください。`pip install -U パッケージ名` でアップデートができます。-U と --upgrade は同じ意味です
+
+    ```
+    source ~/abis/python-abis/bin/activate
+    pip install -U pip
+    pip install -U pydicom python-gdcm heudiconv numpy
+    pip install -U jupyter notebook bash_kernel octave_kernel
+    ```
+
+- アップデートが終わったら、以下のコマンドで、仮想環境を終了します
+    ```
+    deactivate
+
+    ```
 ----
 
 
-## Octave (バージョン指定なし)
+## Octave 【CPU共通】【バージョン指定なし】
 ### Octaveのインストール
 - Homebrew 経由でインストールするのが簡単です。
 
@@ -180,7 +197,7 @@
 
 ----
 
-## AlizaMS
+## AlizaMS 【CPU共通】【バージョン1.8.3】
 
 ### AlizaMSのインストール
 - 以下のリンクからインストーラーを入手できます。公式の配布は終了してしまいました
@@ -191,14 +208,14 @@
 
     <img src="img/alizams0.png" width="60%">
 
-#### 5.3. 画面の設定(任意)
+#### 画面の設定(任意)
 - 見た目をmacOSに統一させます。上のメニューバーから、AlizaMS -> Preferences を選んだのち、"Application" を選びます。Themeを macOS とします（キャプチャはライトモードの時です）
 
     <img src="img/alizams1.png" width="75%">
 
 ----
 
-## MRIcroGL (v1.2.20220720)
+## MRIcroGL 【CPU共通】【バージョン v1.2.20220720】
 
 ### MRIcroGLのインストール
 - MRIcroGL は以下のリンクからインストーラーを入手できます
@@ -209,7 +226,7 @@
 
 ----
 
-## dcm2niix (v1.0.20240202)
+## dcm2niix 【CPU共通】【バージョン v1.0.20240202】
 ### dcm2niix のインストール
 - 最新版のdcm2iix は以下のリンクから入手できます
     - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20240202/dcm2niix_macOS.dmg
@@ -271,13 +288,8 @@
     v1.0.20230411
     ```
 
-----
-## Mango
+- brew install pigz を追加
 
-- 以下のリンクからMangoをダウンロードします
-    - https://mangoviewer.com/downloads/mango_mac.zip
-
-- zipファイルを解凍するとmangoinstaller.pkg ができますので、それをダブルクリックしてインストールします
 
 ----
 
