@@ -24,9 +24,9 @@
 
 <a id="anchorA"></a>
 
-## 500GB以上あるSSD/ハードディスク領域の確保
+## 512GB以上あるSSD/ハードディスク領域の確保
 
-- チュートリアルで使うLin4Neuroは最大500GBのハードディスクの設定がなされています。チュートリアルはすべて仮想マシン内で解析を行いますので、基本、空き領域が500GB以上ある外付けSSD/HDDを準備することをお勧めします（SSDの方が動作が速いです）。もちろん十分な容量のある内蔵ハードディスクをお使いの方はそちらで構いません。なお、外付けデバイスは若干ですが速度が落ちます。速度の観点からは USB3.0接続の外付けSSDを推奨します。SDカードは速度が非常に遅いため、使えません。
+- チュートリアルで使うLin4Neuroは最大512GBのハードディスクの設定がなされています。チュートリアルはすべて仮想マシン内で解析を行いますので、基本、空き領域が512GB以上ある外付けSSDを準備することをお勧めします。もちろん十分な容量のある内蔵ハードディスクをお使いの方はそちらで構いません。なお、外付けデバイスは若干ですが速度が落ちます。速度の観点からは USB3.0接続の外付けSSDを推奨します。SDカードは速度が非常に遅いため、使えません。
 
 <a id="anchorB"></a>
 
@@ -35,26 +35,21 @@
 以下からダウンロードしてください。約30GBありますのでダウンロードには時間がかかります。Dropbox Transfer というシステムを利用しています。
 
 
-- [L4N-2204-ABiS-25-20240910.ovaのダウンロード)](https://www.dropbox.com/t/veoYflIhbbRaiPJ8)
+- [L4N-2204-ABiS-25-20241201.ovaのダウンロード)](https://www.dropbox.com/t/nXmOQrW3WwX2xII5)
 
-- L4N-2204-ABiS-25-20240910.ovaのmd5値は、`43d6ed95f14c91171726ba418041a1f1` になります。ファイルサイズの検証にお使いください
-    - PowerShellから、`Get-FileHash -Algorithm md5 L4N-2204-ABiS-25-20240910.ova` で確認できます
+- L4N-2204-ABiS-25-20241201.ovaのmd5値は、`e52e92f70e7d6155e1de8a7e350383ea` になります。ファイルサイズの検証にお使いください
+    - PowerShellから、`Get-FileHash -Algorithm md5 L4N-2204-ABiS-25-20241201.ova` で確認できます
 
 <a id="anchorC"></a>
 
-## VirtualBox 7.0.20以降 のインストール (所要時間約10分)
+## VirtualBox 7.1.4 のインストール (所要時間約10分)
 
-チュートリアルでは、**VirtualBox 7.0.20以降**の上で Lin4Neuro を動作させます。最新版の Lin4Neuro は、VirtualBox 7.0.20 で最適化されているため、前のバージョンのVirtualBoxを使用の方は必ず7.0.20以降にアップグレードしてください。
+チュートリアルでは、**VirtualBox 7.0.22以降**の上で Lin4Neuro を動作させます。最新版の Lin4Neuro は、VirtualBox 7.0.22 で作成されたため、前のバージョンのVirtualBoxを使用の方は必ず7.0.22以降にアップグレードしてください。2024年12月1日時点では、7.1.4が公開されているのでそちらがよいかと思います
 
 - [VirtualBoxのサイト](https://www.virtualbox.org/wiki/Downloads) から、Windows用のVirtualBoxのインストーラーをダウンロードします
-    - 右のリンクから直接インストーラーをダウンロードできます [Windowsインストーラー VirtualBox 7.0.20](https://download.virtualbox.org/virtualbox/7.0.20/VirtualBox-7.0.20-163906-Win.exe)
+    - 右のリンクから直接インストーラーをダウンロードできます [Windowsインストーラー VirtualBox 7.1.4](https://download.virtualbox.org/virtualbox/7.1.4/VirtualBox-7.1.4-165100-Win.exe)
 
-- ダウンロードしたインストーラーを用いてVirtualBox 7.0.20 をインストールします
-    - はじめてVirtualBoxをインストールされる方の中に、"VirtualBox 7.0.20 needs the Microsoft Visual C++ 2019 Redistributable Package" という画面が出る方がいます
-
-        ![vc++2019](img/vc2019.png)
-
-    - この場合、Microsoft Visual C++ 再頒布可能パッケージをインストールする必要があります。一度、VirtualBoxのインストールを中止し、 https://aka.ms/vs/17/release/vc_redist.x64.exe をダウンロードして、Visual C++ 再頒布可能パッケージをインストールしてから、再度 VirtualBox 7.0.20 をインストールしてください
+- ダウンロードしたインストーラーを用いてVirtualBox 7.1.4 をインストールします
 
 - インストール後、VirtualBoxを起動します
 
@@ -64,11 +59,11 @@
 
 ## Lin4Neuro仮想アプライアンスのインポート (所要時間約15分) 
 
-- ダウンロードした仮想アプライアンス (L4N-2204-ABiS-25-20240910.ova) を用いて仮想マシンをインポートします
+- ダウンロードした仮想アプライアンス (L4N-2204-ABiS-25-20241201.ova) を用いて仮想マシンをインポートします
 
 - VirtualBoxのメニューから **ファイル** → **仮想アプライアンスのインポート** を選択します
 
-- ファイルに、ダウンロードした **L4N-2204-ABiS-25-20240910.ova** を指定し、 **<kbd>次へ</kbd>** をクリックします 
+- ファイルに、ダウンロードした **L4N-2204-ABiS-25-20241201.ova** を指定し、 **<kbd>次へ</kbd>** をクリックします 
 
     ![仮想アプライアンスのインポート](img/vb7_03.png)
 
