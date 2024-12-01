@@ -229,7 +229,16 @@
 ## dcm2niix 【CPU共通】【バージョン v1.0.20240202】
 ### dcm2niix のインストール
 - 最新版のdcm2iix は以下のリンクから入手できます
-    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20240202/dcm2niix_macOS.dmg
+    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20240202/dcm2niix_mac.zip
+
+- Safariでダウンロードするとzipは既に展開されるかもしれません。ターミナルから以下のようにしてください
+
+    ```
+    cd ~/Downloads
+    [[ -e dcm2niix_mac.zip ]] && unzip dcm2niix_mac.zip
+    [[ -d /Applications/dcm2niix ]] || mkdir /Applications/dcm2niix
+    cp dcm2niix /Applications/dcm2niix/
+    ```
 
 
 ### dcm2niix の確認
@@ -261,8 +270,8 @@
 
     ```
     Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
-    Chris Rorden's dcm2niiX version v1.0.20230411  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
-    v1.0.20230411
+    Chris Rorden's dcm2niiX version v1.0.20240202  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
+    v1.0.20240202
     ```
 
 - インストール後、以下のコマンドをターミナルにコピペし、.zprofileに設定を書き込みます
@@ -284,17 +293,21 @@
 
     ```
     Compression will be faster with 'pigz' installed http://macappstore.org/pigz/
-    Chris Rorden's dcm2niiX version v1.0.20230411  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
-    v1.0.20230411
+    Chris Rorden's dcm2niiX version v1.0.20240202  (JP2:OpenJPEG) (JP-LS:CharLS) Clang12.0.0 ARM (64-bit MacOS)
+    v1.0.20240202
     ```
 
-- brew install pigz を追加
+- pigzをインストールすると圧縮がもっと早くなると書いてありますので、Homebrewからpigzをインストールします
+
+    ```
+    brew install pigz
+    ```
 
 
 ----
 
 
-## tree (バージョン指定なし)
+## tree 【CPU共通】【バージョン指定なし】
 
 ### treeのインストール
 - tree は、ディレクトリ構造を表示するプログラムです
