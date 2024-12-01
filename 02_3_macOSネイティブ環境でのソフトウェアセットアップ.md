@@ -354,8 +354,7 @@
 - FSLはイギリスからダウンロードするため、タイムアウトがしばしば発生するので、オプションで再試行する回数をデフォルトの5回から10回まで増やしています
 - Intel macとApple siliconでコマンドが異なるので気をつけてください
 
-#### 【Intel mac】
-- Intel mac の方は以下をターミナルにコピペしてください
+- 【Intel mac】
 
     ```
     cd ~/Downloads
@@ -364,8 +363,7 @@
 
     ```
 
-#### 【Apple silicon】
-- Apple silicon の方は以下をターミナルにコピペしてください
+- 【Apple silicon】
 
     ```
     cd ~/Downloads
@@ -391,9 +389,9 @@
 
 ----
 
-## MRtrix3 (バージョン指定なし)
+## MRtrix3 【CPU共通】【バージョン指定なし】
 ### MRtrix3のインストール
-- ターミナルから以下を実行します
+- ターミナルから以下を実行します。過去にインストールした方も同じコマンドで最新版にアップデートできます
 
     ```
     sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/MRtrix3/macos-installer/master/install)"
@@ -414,11 +412,11 @@
 
 ----
 
-### ANTs (バージョン指定なし)
+### ANTs 【バージョン指定なし】
 #### ANTsのインストール
 - ターミナルに以下をコピペします
 
-- intel macの場合
+- 【Intel mac】
 
     ```
     cd ~/Downloads
@@ -434,7 +432,7 @@
 
     ```
 
-- Apple M1/M2/M3の場合
+- 【Apple silicon】
 
     ```
     cd ~/Downloads
@@ -467,48 +465,75 @@
 
 ## NODDI toolbox
 
-### Matlab Runtime R2022b の入手
+### Matlab Runtime R2024b の入手
 
-- ターミナルに以下を入力し、Matlab Runtime R2022b を入手します。Intel Mac, Apple M1 ともに共通です。
+- ターミナルに以下を入力し、Matlab Runtime R2024b を入手します。Intel mac, Apple Siliconでリンクが異なりますので気をつけてください
+
+- 【Intel mac】
 
     ```
     cd ~/Downloads
-    curl -O https://ssd.mathworks.com/supportfiles/downloads/R2022b/Release/7/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2022b_Update_7_maci64.dmg.zip
-    unzip MATLAB_Runtime_R2022b_Update_7_maci64.dmg.zip
+    curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+    unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
 
     ```
 
-- ダウンロードフォルダにある MATLAB_Runtime_R2022b_Update_7_maci64.dmg をダブルクリックします
+- 【Apple silicon】
+
+    ```
+    cd ~/Downloads
+    curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
+    unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
+
+    ```
+
+ 
+
+- ダウンロードフォルダにある MATLAB_Runtime_R2022b_Update_7_mac?64.dmg をダブルクリックします ? は Intel macでは "i" Apple siliconでは "a" となっています
 
 - InstallForMacOSX をダブルクリックします。**インストール先はデフォルトのまま変更しないでください**
 
+### /opt/standalone の準備
+
+- 以下で/opt/standalone を準備します
+
+    ```
+    sudo mkdir /opt/standalone
+    sudo chown $USER /opt/standalone
+    ```
+
 ### NODDI toolbox のインストール
 
-- 以下でNODDI toolboxをダウンロードし、/Applications にインストールします
-- (2024/02/12 追記: Intel macOS用NODDI toolbox が不具合があったので差し替えました。以下を実行していただければ新しいものに差し替えることができます)
+- 以下でNODDI toolboxをダウンロードし、/opt/standalone にインストールします
 
     ```
     cd ~/Downloads
     cpu=$(uname -a | awk '{ print $NF }')
     if [ $cpu == 'x86_64' ]; then
-      [[ -d /Applications/NODDI ]] && rm -rf /Applications/NODDI
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2023/NODDI_maci64_0210.zip
-      unzip NODDI_maci64_0210.zip -d /Applications/
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maci_R2024b.zip
+      unzip NODDI_standalone_maci_R2024b.zip -d /opt/standalone/
     else
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2023/NODDI_arm64.zip
-      unzip NODDI_arm64.zip -d /Applications/
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maca_R2024b.zip
+      unzip NODDI_standalone_maca_R2024b.zip -d /opt/standalone/
     fi
+    rm -rf /opt/standalone/__MACOSX
+
+    echo '' >> ~/.zprofile
+    echo '# NODDI toolbox' >> ~/.zprofile
+    echo "alias noddi='/opt/standalone/NODDI_standalone/run_NODDIGUITool.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
+
     
     ```  
 
 ### NODDI Toolbox の確認
 
-- 以下で確認します
+- ターミナルを一度終了し、再度立ち上げてから、以下で確認します
+
     ```
-    /Applications/NODDI/run_noddi.sh
+    noddi
     ```
 
-- 以下のようなメッセージが出ます
+- 以下の画面が出ればOKです
     ```
     Usage:
     /Applications/NODDI/run_noddi.sh <deployedMCRroot> <DWI directory> <DWI NIFTI name> <bval name> <bvec name> <mask NIfTI name> <number of cores>
@@ -586,28 +611,21 @@
 
 ----
 
-## SPM12 と CONN 22.a : Matlab をお持ちの場合
-- SPM と CONN はMatlabを持っているか持っていないかでインストールの方法が変わります。Matlab をお持ちでない方は、次の "SPM と CONN: Matlab をお持ちでない場合" に従ってセットアップをしてください
+## SPM12 と CONN 22v2407 : Matlab をお持ちの場合
+- SPM と CONN はMatlabを持っているか持っていないかでインストールの方法が変わります。Matlab をお持ちでない方は、次の "SPM と CONN: Matlab をお持ちでない場合" に従ってセットアップをしてください。なお、Matlab R2023b からApple silicon nativeでも動くようになりました。ここでは、Matlab R2023b以降を使用する前提で解説します
 
-- Matlab R2023b 以降、Apple siliconにnative対応しましたが、ときにバグがあるようです。チュートリアルは、Matlab R2022b の環境で構築しています。
 
 ### SPM12のインストール
 - GitHub経由が便利です
 - ホームディレクトリの下に spm12 をインストールすることとします
+- Apple siliconにも対応できるようにメンテナンス版を入手します
 
     ```
     cd #ホームディレクトリに移動します
-    git clone https://github.com/spm/spm12.git
+    git clone -b maint https://github.com/spm/spm12.git
 
     ```
 
-- SPMはmacOSのセキュリティで実行できないことがあるため、この問題を回避するために、ターミナルから以下を実行します
-
-    ```
-    sudo xattr -r -d com.apple.quarantine ~/spm12
-    sudo find ~/spm12 -name '*.mexmaci64' -exec spctl --add {} \;
-
-    ```
 
 - この後、Matlabのパス設定で、/Users/ご自分のユーザ名/spm12 を指定してください
 
@@ -620,11 +638,10 @@
 
 とタイプし、SPMが起動すればOKです
 
-### CONN 22.a のインストール
+### CONN 22v2407 のインストール
 
-- 【2024/02/26追記】CONN 22.a のリンクが実態が CONN 21.a であることがわかりました。修正しましたので、改めて以下のコマンドをコピペすることで、正しい conn 22.aになります。
 
-- 異なるバージョンを使うことができるように、ホームディレクトリの下に conn を作成し、その下に、conn22a をインストールすることにします
+- 異なるバージョンを使うことができるように、ホームディレクトリの下に conn を作成し、その下に、conn22v2407 をインストールすることにします
 
 - ターミナルで以下をタイプします
 
