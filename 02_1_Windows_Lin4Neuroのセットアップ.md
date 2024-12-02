@@ -46,6 +46,27 @@
 
 チュートリアルでは、**VirtualBox 7.0.22以降**の上で Lin4Neuro を動作させます。最新版の Lin4Neuro は、VirtualBox 7.0.22 で作成されたため、前のバージョンのVirtualBoxを使用の方は必ず7.0.22以降にアップグレードしてください。2024年12月1日時点では、7.1.4が公開されているのでそちらがよいかと思います
 
+### Pythonのインストール
+- VirtualBox 7.1 では、Pythonがインストールされ、さらに win32api もインストールされることが前提となっています
+- Windowsの「検索」ボックスに `cmd` とタイプし、「コマンドプロンプト」を「管理者として実行」をクリックします
+- コマンドに `python` とタイプし、Enterキーを押します
+- Microsoft Storeが起動します。Python 3.12 が出ると思いますので、「入手」をクリックします。これでPython 3.12 が自動でインストールされます
+- 続いて、コマンドプロンプトで以下をタイプし、Pythonのパッケージマネージャー pip を最新化します
+
+    ```
+    pip install -U pip
+    ```
+
+- その次に `pywin32` パッケージをインストールします。コマンドプロンプトに以下をタイプしてください
+
+    ```
+    pip install pywin32
+    ```
+
+- ここまでできたらPCを再起動してください
+
+- これでVirtualBoxのインストールの準備ができました。次に、VirtualBoxをインストールしていきます
+
 - [VirtualBoxのサイト](https://www.virtualbox.org/wiki/Downloads) から、Windows用のVirtualBoxのインストーラーをダウンロードします
     - 右のリンクから直接インストーラーをダウンロードできます [Windowsインストーラー VirtualBox 7.1.4](https://download.virtualbox.org/virtualbox/7.1.4/VirtualBox-7.1.4-165100-Win.exe)
 
