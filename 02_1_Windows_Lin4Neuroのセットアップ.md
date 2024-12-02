@@ -38,7 +38,7 @@
 
 - [L4N-2204-ABiS-25-20241201.ova](https://www.dropbox.com/t/nXmOQrW3WwX2xII5) のダウンロード
 
-    ![Dropbox_Transfer](img/dropbox_transfer.png)
+    <img src="img/dropbox_transfer.png" width="50%">
 
 - L4N-2204-ABiS-25-20241201.ovaのmd5値は、`e52e92f70e7d6155e1de8a7e350383ea` になります。ファイルサイズの検証にお使いください
     - PowerShellから、`Get-FileHash -Algorithm md5 L4N-2204-ABiS-25-20241201.ova` で確認できます
