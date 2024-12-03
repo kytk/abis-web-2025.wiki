@@ -42,11 +42,11 @@
 
 - macOSのメニューから「システム設定」を開き、「キーボード」を選択します
 
-    <img src="img/macOS_keyboard_01.png" width="60%">
+    <img src="img/macOS_keyboard_01.png" width="70%">
 
 - 「ショートカット」のタブから「サービス」を選択し、「ファイルとフォルダ」のすぐ下にある「フォルダに新規ターミナル」にチェックを入れます。すでにチェックが入っている場合は何もしなくて大丈夫です
 
-    <img src="img/macOS_keyboard_02.png" width="60%">
+    <img src="img/macOS_keyboard_02.png" width="70%">
 
 
 <a id="anchorC"></a>
@@ -106,7 +106,7 @@
 
 - インポートが終了すると、VirtualBoxのメイン画面に、 **L4N-2204-ABiS-25** が表示されます。
 
-    <img src="img/macOS_vb7.1_04.png" width="60%">
+    <img src="img/macOS_vb7.1_04.png" width="70%">
 
 <a id="anchorF"></a>
 
@@ -118,13 +118,13 @@
 
 - VirtualBoxのメイン画面で、L4N-2204-ABiS-25をクリックし、選択してから、 **設定** をクリックします
 
-    <img src="img/macOS_vb7.1_05.png" width="60%">
+    <img src="img/macOS_vb7.1_05.png" width="70%">
 
 - 設定画面の **システム** をクリックします
 
 - メインメモリーがデフォルトでは、4096MB、すなわち4GBとなっています。これを、ご自身のPCのメモリが16GB以上ならば、増やしてください。Windows/macOSが安定して動くためには、システムに最低4GB(できれば8GB)を与えることは必要です。そのうえで、Lin4Neuroのメモリを増やすことで、動きが改善します。お使いのPCが16GBのメモリを搭載しているならば、仮想マシンに8GB (8192MB)と設定してあげてください。1GB=1024MBです
 
-    <img src="img/macOS_vb7.1_06.png" width="60%">
+    <img src="img/macOS_vb7.1_06.png" width="70%">
 
 ### 2. 共有フォルダの設定
 
@@ -134,19 +134,19 @@
 
 - 設定画面で **共有フォルダー** をクリックしたうえで、画面右側の共有フォルダを追加するアイコンをクリックします
 
-    <img src="img/macOS_vb7.1_07.png" width="60%">
+    <img src="img/macOS_vb7.1_07.png" width="70%">
 
 - **フォルダーのパス** の右側の▼から、**その他...** を選択し、先程作成した **share** フォルダを選択します。例では、/Volumes/ExtremeSSD/VMs/share となっています
 
 - フォルダー名が **share** になっていることを確認します。Lin4Neuroでは、共有フォルダ名が share であることで共有できるように事前に設定されているので、ここが違う名前だと認識されません。ご注意ください
 
-    <img src="img/macOS_vb7.1_08.png" width="60%">
+    <img src="img/macOS_vb7.1_08.png" width="70%">
 
 - **読み込み専用** と **自動マウント** は**チェックが入っていない**ことを確認してください
 
 - このうえで、 **<kbd>OK</kbd>** をクリックします
 
-    <img src="img/macOS_vb7.1_09.png" width="60%">
+    <img src="img/macOS_vb7.1_09.png" width="70%">
 
 - これで、設定は終了です
 
@@ -156,21 +156,21 @@
 
 - VirtualBoxのメイン画面から、 **L4N-2204-ABiS-25** を選択したうえで、 **起動** をクリックします
 
-    <img src="img/macOS_vb7.1_10.png" width="60%">
+    <img src="img/macOS_vb7.1_10.png" width="70%">
 
 - 下図のような画面になります。Enter/return を押すかそのまま待てば自動で起動します
 
-    <img src="img/macOS_vb7.1_11.png" width="60%">
+    <img src="img/macOS_vb7.1_11.png" width="70%">
 
 - ログイン画面が立ち上がります。パスワードは **lin4neuro** です。すべて小文字です
 
-    <img src="img/macOS_vb7.1_12.png" width="60%">
+    <img src="img/macOS_vb7.1_12.png" width="70%">
 
 ### Guest Additions のアップグレード
 
 - Lin4Neuroを作成した環境はVirtualBox 7.0.22であったため、7.1.4の方が新しい環境です。そのため、Guest Additionsをアップグレードします。VirtualBoxのメニューから、 "Devices" → "Upgrade Guest Additions..." をクリックすれば大丈夫です。5分程度でアップグレードされます
 
-    <img src="img/macOS_vb7.1_13.png" width="60%">
+    <img src="img/macOS_vb7.1_13.png" width="70%">
 
 - アップグレード後、再起動します
 
@@ -179,19 +179,19 @@
 - 現在、日本語・英語キーボードどちらにも対応できるようになっていますが、ご自身の環境にあわせて調整します
 - 画面右下のキーボードキー "a" となっているアイコンを右クリックし、「設定」をクリックします
 
-    <img src="img/vb7.1_15.png" width="60%">
+    <img src="img/vb7.1_15.png" width="70%">
 
 #### 日本語キーボードの方
 
 - 「キーボード - 英語(US)」を真ん中の→ボタンで移動します。「キーボード - 日本語」と「mozc」だけが表示されるようにして、「適用」をクリックして閉じます
 
-    <img src="img/vb7.1_16.png" width="60%">
+    <img src="img/vb7.1_16.png" width="70%">
 
 #### 英語キーボードの方
 
 - 「キーボード - 日本語」を真ん中の→ボタンで移動します。「キーボード - 英語(US)」と「mozc」だけが表示されるようにして、「適用」をクリックして閉じます
 
-    <img src="img/vb7.1_17.png" width="60%">
+    <img src="img/vb7.1_17.png" width="70%">
 
 - 日本語と英語の切り替えは、「半角/全角」または「Ctrl + スペース」で切り替えられます
 
@@ -241,10 +241,10 @@
 
 1. 仮想マシンを削除するには、VirtualBoxのメイン画面で、削除したい仮想マシンを選び、右クリックをして、**除去(R)...** を選択します
 
-    <img src="img/vb7.1_18.png" width="60%">
+    <img src="img/vb7.1_18.png" width="70%">
 
 2. 次にあらわれる画面で、**すべてのファイルを削除** を選択します
 
-    <img src="img/vb7.1_19.png" width="60%">
+    <img src="img/vb7.1_19.png" width="70%">
 
 <a id="anchor2"></a>
