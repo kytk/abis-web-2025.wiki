@@ -93,11 +93,11 @@
 
 - 「ソース」の「ファイル」に、ダウンロードした **L4N-2204-ABiS-25-20241201.ova** を指定します 
 
-    <img src="img/macOS_vb7.1_02.png" width="40%">
+    <img src="img/macOS_vb7.1_02.png" width="60%">
 
 - その次に、「設定」をクリックします
 
-    <img src="img/macOS_vb7.1_03.png" width="40%">
+    <img src="img/macOS_vb7.1_03.png" width="60%">
 
 - 設定画面が出ます。ひとつだけ気をつけていただきたいのが、 **Machine Base Folder** です。このフォルダの下に仮想マシンがインストールされます。必ず、**先程作った VMs フォルダを指定してください。**例では、`/Volumes/ExtremeSSD/VMs` を指定しています
 
@@ -245,6 +245,6 @@
 
 2. 次にあらわれる画面で、**すべてのファイルを削除** を選択します
 
-    <img src="img/vb7.1_19.png" width="70%">
+    <img src="img/vb7.1_19.png" width="60%">
 
 <a id="anchor2"></a>
