@@ -22,8 +22,9 @@
 
 - Lin4Neuroはチュートリアルにあわせてアップデートされています。**過去のLin4Neuroは使用できませんのでご注意ください**。
 
-- Lin4Neuroのダウンロードで約30GBダウンロードします。Pocket Wi-Fiなどでは確実にパケ死しますので、職場やご自宅のLAN環境から作業してください
-
+- Lin4Neuroのダウンロードで約30GBダウンロードします。Pocket Wi-Fiなどでは契約の
+上限に達してしまう可能性もありますので、職場やご自宅のLAN環境から作業してくださ
+い
 
 <a id="anchorA"></a>
 
@@ -68,7 +69,9 @@
 
 ## VirtualBox 7.1.4以降 のインストール (所要時間約10分)
 
-チュートリアルでは、**VirtualBox 7.0.22以降**の上で Lin4Neuro を動作させます。最新版の Lin4Neuro は、VirtualBox 7.0.22 で作成されたため、前のバージョンのVirtualBoxを使用の方は必ず7.0.22以降にアップグレードしてください。
+チュートリアルでは、**VirtualBox 7.0.22以降**の上で Lin4Neuro を動作させます。最新版の Lin4Neuro は、VirtualBox 7.0.22 で作成されたため、前のバージョンのVirtualBoxを使用の方は必ず7.0.22以降にアップデートしてください
+
+- VirtualBox 7.1 がリリースされたため、VirtualBox 7.0.x をご利用されている方は、VirtualBoxのメニューから 「VirtualBox」→「アップデートを確認...」からVirtualBox 7.0.22 にアップデートしていただいても大丈夫ですし、以下のインストラクションに従って7.1にアップグレードしてもかまいません
 
 - [VirtualBoxのサイト](https://www.virtualbox.org/wiki/Downloads) から、macOS用のVirtualBoxのインストーラーをダウンロードします
     - 右のリンクから直接インストーラーをダウンロードできます [Intel mac用インストーラー VirtualBox 7.1.4](https://download.virtualbox.org/virtualbox/7.1.4/VirtualBox-7.1.4-165100-OSX.dmg)
@@ -103,7 +106,7 @@
 
 - インポートが終了すると、VirtualBoxのメイン画面に、 **L4N-2204-ABiS-25** が表示されます。
 
-    <img src="img/vb7.1_05.png" width="60%">
+    <img src="img/macOS_vb7.1_04.png" width="60%">
 
 <a id="anchorF"></a>
 
@@ -115,13 +118,13 @@
 
 - VirtualBoxのメイン画面で、L4N-2204-ABiS-25をクリックし、選択してから、 **設定** をクリックします
 
-    <img src="img/vb7.1_06.png" width="60%">
+    <img src="img/macOS_vb7.1_05.png" width="60%">
 
 - 設定画面の **システム** をクリックします
 
 - メインメモリーがデフォルトでは、4096MB、すなわち4GBとなっています。これを、ご自身のPCのメモリが16GB以上ならば、増やしてください。Windows/macOSが安定して動くためには、システムに最低4GB(できれば8GB)を与えることは必要です。そのうえで、Lin4Neuroのメモリを増やすことで、動きが改善します。お使いのPCが16GBのメモリを搭載しているならば、仮想マシンに8GB (8192MB)と設定してあげてください。1GB=1024MBです
 
-    <img src="img/vb7.1_07.png" width="60%">
+    <img src="img/macOS_vb7.1_06.png" width="60%">
 
 ### 2. 共有フォルダの設定
 
@@ -131,20 +134,19 @@
 
 - 設定画面で **共有フォルダー** をクリックしたうえで、画面右側の共有フォルダを追加するアイコンをクリックします
 
-    <img src="img/vb7.1_08.png" width="60%">
+    <img src="img/macOS_vb7.1_07.png" width="60%">
 
-- **フォルダーのパス** の右側の▼から、**その他...** を選択し、先程作成した **share** フォルダを選択します。例では、/Volumes/ExtremeSSD/VMs\share となっています
+- **フォルダーのパス** の右側の▼から、**その他...** を選択し、先程作成した **share** フォルダを選択します。例では、/Volumes/ExtremeSSD/VMs/share となっています
 
 - フォルダー名が **share** になっていることを確認します。Lin4Neuroでは、共有フォルダ名が share であることで共有できるように事前に設定されているので、ここが違う名前だと認識されません。ご注意ください
 
-    要画像差し替え
-    <img src="img/vb7.1_09.png" width="60%">
+    <img src="img/macOS_vb7.1_08.png" width="60%">
 
 - **読み込み専用** と **自動マウント** は**チェックが入っていない**ことを確認してください
 
 - このうえで、 **<kbd>OK</kbd>** をクリックします
 
-    <img src="img/vb7.1_10.png" width="60%">
+    <img src="img/macOS_vb7.1_09.png" width="60%">
 
 - これで、設定は終了です
 
@@ -154,22 +156,21 @@
 
 - VirtualBoxのメイン画面から、 **L4N-2204-ABiS-25** を選択したうえで、 **起動** をクリックします
 
-    <img src="img/vb7.1_11.png" width="60%">
+    <img src="img/macOS_vb7.1_10.png" width="60%">
 
 - 下図のような画面になります。Enter/return を押すかそのまま待てば自動で起動します
 
-    <img src="img/vb7.1_12.png" width="60%">
+    <img src="img/macOS_vb7.1_11.png" width="60%">
 
 - ログイン画面が立ち上がります。パスワードは **lin4neuro** です。すべて小文字です
 
-    <img src="img/vb7.1_13.png" width="60%">
+    <img src="img/macOS_vb7.1_12.png" width="60%">
 
 ### Guest Additions のアップグレード
 
 - Lin4Neuroを作成した環境はVirtualBox 7.0.22であったため、7.1.4の方が新しい環境です。そのため、Guest Additionsをアップグレードします。VirtualBoxのメニューから、 "Devices" → "Upgrade Guest Additions..." をクリックすれば大丈夫です。5分程度でアップグレードされます
 
-     画像差し替え
-    <img src="img/vb7.1_14.png" width="60%">
+    <img src="img/macOS_vb7.1_13.png" width="60%">
 
 - アップグレード後、再起動します
 
