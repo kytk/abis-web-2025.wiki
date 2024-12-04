@@ -352,24 +352,18 @@
 - 以下をターミナルから実行し、最新のfslinstaller.pyを入手し、実行します。
 - 下の例では、/usr/local/fsl にインストールする設定となっています
 - FSLはイギリスからダウンロードするため、タイムアウトがしばしば発生するので、オプションで再試行する回数をデフォルトの5回から10回まで増やしています
-- Intel macとApple siliconでコマンドが異なるので気をつけてください
 
-- 【Intel mac】
 
     ```
     cd ~/Downloads
     curl -O https://www.nemotos.net/l4n-abis/macOS_2025/fslinstaller.py
-    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
-
-    ```
-
-- 【Apple silicon】
-
-    ```
-    cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/macOS_2025/fslinstaller.py
-    /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5 \
-     --miniconda https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
+    cpu=$(uname -a | awk '{ print $NF }')
+    if [ $cpu = 'x86_64' ]; then
+      /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
+    else
+      /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5 \
+       --miniconda https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
+    fi
 
     ```
 
@@ -416,12 +410,16 @@
 #### ANTsのインストール
 - ターミナルに以下をコピペします
 
-- 【Intel mac】
-
     ```
     cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_maci64.zip
-    unzip ANTS_maci64.zip -d ~/
+    cpu=$(uname -a | awk '{ print $NF }')
+    if [ $cpu = 'x86_64' ]; then
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_maci64.zip
+      unzip ANTS_maci64.zip -d ~/
+    else
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_arm64.zip
+      unzip ANTS_arm64.zip -d ~/
+    fi
     grep '$HOME/ANTS/install/bin' ~/.zprofile > /dev/null
     if [ $? -eq 1 ]; then
       echo "" >> ~/.zprofile
@@ -432,21 +430,6 @@
 
     ```
 
-- 【Apple silicon】
-
-    ```
-    cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_arm64.zip
-    unzip ANTS_arm64.zip -d ~/
-    grep '$HOME/ANTS/install/bin' ~/.zprofile > /dev/null
-    if [ $? -eq 1 ]; then
-      echo "" >> ~/.zprofile
-      echo "#ANTs" >> ~/.zprofile
-      echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.zprofile
-      echo 'export PATH=$PATH:$ANTSPATH' >> ~/.zprofile
-    fi
-
-    ```
 
 
 ### ANTsの確認
@@ -467,29 +450,24 @@
 
 ### Matlab Runtime R2024b の入手
 
-- ターミナルに以下を入力し、Matlab Runtime R2024b を入手します。Intel mac, Apple Siliconでリンクが異なりますので気をつけてください
-
-- 【Intel mac】
+- ターミナルに以下を入力し、Matlab Runtime R2024b を入手します。以下のスクリプトで、Intel mac, Apple Silicon毎のファイルを入手できます
 
     ```
     cd ~/Downloads
-    curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-    unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-
-    ```
-
-- 【Apple silicon】
-
-    ```
-    cd ~/Downloads
-    curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
-    unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
+    cpu=$(uname -a | awk '{ print $NF }')
+    if [ $cpu = 'x86_64' ]; then
+      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+    else
+    　　curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
+      unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
+    fi
 
     ```
 
  
 
-- ダウンロードフォルダにある MATLAB_Runtime_R2022b_Update_7_mac?64.dmg をダブルクリックします ? は Intel macでは "i" Apple siliconでは "a" となっています
+- ダウンロードフォルダにある MATLAB_Runtime_R2022b_Update_7_mac?64.dmg をダブルクリックします。 "?" は Intel macでは "i" Apple siliconでは "a" となっています
 
 - InstallForMacOSX をダブルクリックします。**インストール先はデフォルトのまま変更しないでください**
 
@@ -509,7 +487,7 @@
     ```
     cd ~/Downloads
     cpu=$(uname -a | awk '{ print $NF }')
-    if [ $cpu == 'x86_64' ]; then
+    if [ $cpu = 'x86_64' ]; then
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maci_R2024b.zip
       unzip NODDI_standalone_maci_R2024b.zip -d /opt/standalone/
     else
@@ -534,10 +512,8 @@
     ```
 
 - 以下の画面が出ればOKです
-    ```
-    Usage:
-    /Applications/NODDI/run_noddi.sh <deployedMCRroot> <DWI directory> <DWI NIFTI name> <bval name> <bvec name> <mask NIfTI name> <number of cores>
-    ```
+
+    図の挿入
 
 ----
 
