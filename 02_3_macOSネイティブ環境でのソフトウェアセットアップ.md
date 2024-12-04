@@ -676,7 +676,7 @@
 
 ### SPM12 standalone のインストール
 
-- 以下で SPM12 standalone を入手し、/Applications の下にインストールします。
+- 以下のスクリプトをターミナルにコピペすることで /opt/standalone の下にインストールします。
 
     ```
     [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
@@ -709,7 +709,7 @@
 
 ### CONN 22v2407 standalone のインストール
 
-- CONN は以下の方法でインストールできます
+- 以下のスクリプトをターミナルにコピペすることで /opt/standalone の下にインストールします。
 
     ```
     [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
@@ -717,11 +717,11 @@
     cd ~/Downloads
     cpu=$(uname -a | awk '{ print $NF }')
     if [ $cpu = 'x86_64' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_maci_R2024b.zip
-      unzip conn22v2407_maci_R2024b.zip -d /opt/standalone
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maci_R2024b.zip
+      unzip conn22v2407_standalone_maci_R2024b.zip -d /opt/standalone
     else
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_maca_R2024b.zip
-      unzip conn22v2407_maca_R2024b.zip -d /opt/standalone
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maca_R2024b.zip
+      unzip conn22v2407_standalone_maca_R2024b.zip -d /opt/standalone
     fi
     echo "" >> ~/.zprofile
     echo "# Alias for CONN 22v2407" >> ~/.zprofile
