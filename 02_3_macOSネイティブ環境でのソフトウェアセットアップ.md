@@ -624,9 +624,6 @@
 - ターミナルで以下をタイプします
 
     ```
-    [[ -d ~/conn/conn22v2407 ]] && rm -rf ~/conn/conn22v2407
-    [[ -f ~/Downloads/conn22v2407.zip ]] && rm -f ~/Downloads/conn22v2407.zip
-    [[ -d ~/Downloads/conn22v2407 ]] && rm -rf ~/Downloads/conn22v2407
     cd ~/Downloads
     curl -O https://www.nitrc.org/frs/download.php/16713/conn22v2407.zip
     mkdir conn22v2407
@@ -682,12 +679,20 @@
 - 以下で SPM12 standalone を入手し、/Applications の下にインストールします。
 
     ```
+    [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
+    sudo chown $USER /opt/standalone
     cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/macOS_2023/spm12_maci64.zip
-    unzip spm12_maci64.zip -d /Applications/
+    cpu=$(uname -a | awk '{ print $NF }')
+    if [ $cpu = 'x86_64' ]; then
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maci_R2024b.zip
+      unzip spm12_standalone_maci_R2024b.zip -d /opt/standalone/
+    else
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maca_R2024b.zip
+      unzip spm12_standalone_maca_R2024b.zip -d /opt/standalone/
+    fi
     echo "" >> ~/.zprofile
     echo "# Alias for SPM12" >> ~/.zprofile
-    echo "alias spm='/Applications/spm12_standalone/run_spm12.sh /Applications/MATLAB/MATLAB_Runtime/R2022b'" >> ~/.zprofile
+    echo "alias spm='/opt/standalone/spm12_standalone/run_spm12.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
 
     ```
 
@@ -695,41 +700,40 @@
 
 ### SPM12 standalone の確認
 
-- GUIとコマンドラインのどちらからも起動できます
-
-- GUI の場合は、アプリケーションの中にある spm12_standalone の中の spm をダブルクリックしてください
-
-- コマンドラインの場合は、ターミナルを起動した後、spm と入力すればSPMが起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください
+- ターミナルを起動した後、spm と入力すればSPMが起動します。ただ、初回は起動するまでに数分時間がかかるため、焦らずにお待ちください
 
 
     ```
     spm
     ```
 
-### CONN 22.a standalone のインストール
+### CONN 22v2407 standalone のインストール
 
 - CONN は以下の方法でインストールできます
 
     ```
+    [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
+    sudo chown $USER /opt/standalone
     cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/macOS_2023/conn22a_maci64.zip
-    [ -d /Applications/conn22a_standalone ] || mkdir /Applications/conn22a_standalone
-    unzip conn22a_maci64.zip -d /Applications/conn22a_standalone
+    cpu=$(uname -a | awk '{ print $NF }')
+    if [ $cpu = 'x86_64' ]; then
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_maci_R2024b.zip
+      unzip conn22v2407_maci_R2024b.zip -d /opt/standalone
+    else
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_maca_R2024b.zip
+      unzip conn22v2407_maca_R2024b.zip -d /opt/standalone
+    fi
     echo "" >> ~/.zprofile
-    echo "# Alias for CONN 22.a" >> ~/.zprofile
-    echo "alias conn='/Applications/conn22a_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2022b'" >> ~/.zprofile
+    echo "# Alias for CONN 22v2407" >> ~/.zprofile
+    echo "alias conn='/opt/standalone/conn22v2407_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
 
     ```
 
 - ターミナルを一度終了します
 
-#### CONN 22.a standalone の確認
+#### CONN 22v2407 standalone の確認
 
-- GUIとコマンドラインのどちらからも起動できます
-
-- GUI の場合は、アプリケーションの中にある conn22a_standalone の中の conn をダブルクリックしてください
-
-- ターミナルの場合は、ターミナルから conn とタイプすれば起動します
+- ターミナルから conn とタイプすれば起動します
 
     ```
     conn
