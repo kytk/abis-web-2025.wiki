@@ -513,7 +513,7 @@
 
 - 以下の画面が出ればOKです
 
-    図の挿入
+    【要　図の挿入】
 
 ----
 
@@ -549,6 +549,8 @@
     bash addpath.sh
 
     ```
+
+　　【要修正　addpath.sh を zshに対応させる】
 
 - こうすると、以下のように質問されます。
 
@@ -622,23 +624,23 @@
 - ターミナルで以下をタイプします
 
     ```
-    [[ -d ~/conn/conn22a ]] && rm -rf ~/conn/conn22a
-    [[ -f ~/Downloads/conn22a.zip ]] && rm -f ~/Downloads/conn22a.zip
-    [[ -d ~/Downloads/conn22a ]] && rm -rf ~/Downloads/conn22a
+    [[ -d ~/conn/conn22v2407 ]] && rm -rf ~/conn/conn22v2407
+    [[ -f ~/Downloads/conn22v2407.zip ]] && rm -f ~/Downloads/conn22v2407.zip
+    [[ -d ~/Downloads/conn22v2407 ]] && rm -rf ~/Downloads/conn22v2407
     cd ~/Downloads
-    curl -O https://www.nitrc.org/frs/download.php/13316/conn22a.zip
-    mkdir conn22a
-    unzip conn22a.zip -d conn22a
-    cd conn22a
-    mv conn conn22a
+    curl -O https://www.nitrc.org/frs/download.php/16713/conn22v2407.zip
+    mkdir conn22v2407
+    unzip conn22v2407.zip -d conn22v2407
+    cd conn22v2407
+    mv conn conn22v2407
     [[ ! -d ~/conn ]] && mkdir ~/conn
-    cp -r conn22a ~/conn/
+    cp -r conn22v2407 ~/conn/
 
     ```
 
 - その後、Matlab のパス設定で、/Users/ご自分のユーザ名/conn/conn22a を指定してください
 
-#### CONN 22.a の確認
+#### CONN 22v2407 の確認
 - Matlabから
 
     ```
@@ -648,24 +650,32 @@
 とタイプし、CONNが起動すればOKです
 
 
-## SPM12 と CONN 22.a : Matlab をお持ちでない場合
+## SPM12 と CONN 22v2407 : Matlab をお持ちでない場合
 
-- チュートリアル用に SPM12 と CONN 22.a を Matlab がなくても動作するようにスタンドアロン版を作成しました。Intel macでもApple siliconでも動作します。以下に従ってセットアップを行ってください
+- チュートリアル用に SPM12 と CONN 22v2407 を Matlab がなくても動作するようにスタンドアロン版を作成しました。Intel macでもApple siliconでも動作します。以下に従ってセットアップを行ってください
 
-### Matlab Runtime R2022b の入手
+### Matlab Runtime R2024b の入手
 
-- ターミナルに以下を入力し、Matlab Runtime R2022b を入手します。Intel Mac, Apple M1 ともに共通です。なお、上記でNODDI toolboxのインストールの際にインストールしていたら、同じものなので再度のインストールは不要です。次に進んでください
+- ターミナルに以下を入力し、Matlab Runtime R2022b を入手します。Intel Mac, Apple silicon ともに共通です。なお、上記でNODDI toolboxのインストールの際にインストールしていたら、同じものなので再度のインストールは不要です。次に進んでください
 
     ```
     cd ~/Downloads
-    curl -O https://ssd.mathworks.com/supportfiles/downloads/R2022b/Release/7/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2022b_Update_7_maci64.dmg.zip
-    unzip MATLAB_Runtime_R2022b_Update_7_maci64.dmg.zip
+    cpu=$(uname -a | awk '{ print $NF }')
+    if [ $cpu = 'x86_64' ]; then
+      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+    else
+    　　curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
+      unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
+    fi
 
     ```
 
-- ダウンロードフォルダにある MATLAB_Runtime_R2022b_Update_7_maci64.dmg をダブルクリックします
+- ダウンロードフォルダにある MATLAB_Runtime_R2024b_Update_2_mac{a,i}64.dmg をダブルクリックします
 
 - InstallForMacOSX をダブルクリックします。**インストール先はデフォルトのまま変更しないでください**
+
+ここから要修正
 
 ### SPM12 standalone のインストール
 
