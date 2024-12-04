@@ -347,7 +347,7 @@
 
 ----
 
-## FSL 【6.0.7.15】
+## FSL 【CPU共通スクリプト】【バージョン6.0.7.15】
 ### FSLのインストール
 - 以下をターミナルから実行し、最新のfslinstaller.pyを入手し、実行します。
 - 下の例では、/usr/local/fsl にインストールする設定となっています
@@ -406,7 +406,7 @@
 
 ----
 
-### ANTs 【バージョン指定なし】
+### ANTs 【CPU共通スクリプト】【バージョン指定なし】
 #### ANTsのインストール
 - ターミナルに以下をコピペします
 
@@ -414,10 +414,10 @@
     cd ~/Downloads
     cpu=$(uname -a | awk '{ print $NF }')
     if [ $cpu = 'x86_64' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_maci64.zip
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_maci64.zip
       unzip ANTS_maci64.zip -d ~/
     else
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2023/ANTS_arm64.zip
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_arm64.zip
       unzip ANTS_arm64.zip -d ~/
     fi
     grep '$HOME/ANTS/install/bin' ~/.zprofile > /dev/null
@@ -446,7 +446,7 @@
 
 ----
 
-## NODDI toolbox
+## NODDI toolbox【CPU共通スクリプト】
 
 ### Matlab Runtime R2024b の入手
 
@@ -517,7 +517,7 @@
 
 ----
 
-## FreeSurfer (7.4.1)
+## FreeSurfer 【CPU共通】【バージョン7.4.1】
 
 ### license.txt の入手
 - まだFreeSurferのライセンスをお持ちでない方は、https://surfer.nmr.mgh.harvard.edu/registration.html にアクセスし、必要事項を入力してください。license.txt を添付したメールがご自身のメールアドレスに送られてきますので、その license.txt を、ダウンロード フォルダにコピーしてください
@@ -557,7 +557,7 @@
     ```
     Which OS are you using? Select number.
     1) Linux
-    2) MacOS
+    2) macOS
     3) quit 
     ```
 
@@ -589,7 +589,7 @@
 
 ----
 
-## SPM12 と CONN 22v2407 : Matlab をお持ちの場合
+## SPM12 と CONN 22v2407 : **Matlab をお持ちの場合**
 - SPM と CONN はMatlabを持っているか持っていないかでインストールの方法が変わります。Matlab をお持ちでない方は、次の "SPM と CONN: Matlab をお持ちでない場合" に従ってセットアップをしてください。なお、Matlab R2023b からApple silicon nativeでも動くようになりました。ここでは、Matlab R2023b以降を使用する前提で解説します
 
 
@@ -647,7 +647,7 @@
 とタイプし、CONNが起動すればOKです
 
 
-## SPM12 と CONN 22v2407 : Matlab をお持ちでない場合
+## SPM12 と CONN 22v2407 : **Matlab をお持ちでない場合**
 
 - チュートリアル用に SPM12 と CONN 22v2407 を Matlab がなくても動作するようにスタンドアロン版を作成しました。Intel macでもApple siliconでも動作します。以下に従ってセットアップを行ってください
 
