@@ -55,16 +55,26 @@ VirtualBoxのメニューから 「ファイル」→「アップデートを確
 
 ### Pythonのインストール
 - VirtualBox 7.1 では、Pythonがインストールされ、さらに win32api もインストールされることが前提となっています
-- Windowsの「検索」ボックスに `cmd` とタイプし、「コマンドプロンプト」を「管理者として実行」をクリックします
+- Windowsの「検索」ボックスに `cmd` とタイプし、「コマンドプロンプト」から「管理者として実行」をクリックします
 - コマンドに `python` とタイプし、Enterキーを押します
-- Microsoft Storeが起動します。Python 3.12 が出ると思いますので、「入手」をクリックします。これでPython 3.12 が自動でインストールされます
+- 次のような出力が出た場合は、`exit()` としてPythonを終了し、コマンドプロンプトを終了し、pipの最新化に進んでください
+
+    ```
+    C:\Windows\system32>python
+    Python 3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)] on win32
+    Type "help", "copyright", "credits" or "license" for more information.
+    >>>
+    ```
+
+- Pythonがインストールされていない場合はMicrosoft Storeが起動します。Python 3.12 もしくは 3.13 が出ると思いますので、「入手」をクリックします。これでPython 3.12/3.13 が自動でインストールされます。一度コマンドプロンプトを終了してください
 
     <img src="img/python_01.png" width="70%">
 
-- 続いて、コマンドプロンプトで以下をタイプし、Pythonのパッケージマネージャー pip を最新化します
+- 改めて、コマンドプロンプトを管理者として実行をしてください
+- コマンドプロンプトで以下をタイプし、Pythonのパッケージマネージャー pip を最新化します。
 
     ```
-    pip install -U pip
+    python -m pip install -U pip
     ```
 
 - その次に `pywin32` パッケージをインストールします。コマンドプロンプトに以下をタイプしてください
