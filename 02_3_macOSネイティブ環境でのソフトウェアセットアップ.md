@@ -142,16 +142,15 @@
     (python-abis) ユーザ名@ホスト名:~$
     ```
 
-### PyDicom, Python-gdcm, heudiconv, Numpy, Jupyterのインストール
-- 以下のようにしてpydicom, python-gdcm, heudiconv, numpy, Jupyter notebook をインストールします。なお、2024年に abisチュートリアル を受講した方もコピペすることで、アップデートできます。
+### Pythonのライブラリのインストール
+- 以下をコピペして様々なPythonのライブラリをインストールします。なお、2024年に abisチュートリアル を受講した方もコピペすることで、アップデートできます。
 
     ```
     python3 -m pip install -U pip
-    pip install -U pydicom python-gdcm heudiconv numpy
+    pip install -U pydicom python-gdcm heudiconv numpy nibabel
     pip install -U jupyter notebook
-    pip install -U bash_kernel
+    pip install -U bash_kernel octave_kernel
     python3 -m bash_kernel.install
-    pip install -U octave_kernel
 
     ```
 
