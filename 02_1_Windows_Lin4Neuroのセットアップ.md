@@ -38,7 +38,7 @@
 
 - [L4N-2204-ABiS-25-20241207.ova](https://www.dropbox.com/t/mROLh9sHSC2z1lvr) のダウンロード
 
-    <img src="img/dropbox_transfer.png" width="40%">
+    <img src="img/dropbox_transfer_1207.png" width="40%">
 
 - L4N-2204-ABiS-25-20241207.ovaのmd5値は、`7405f4977197b9f45eedb87bf6db1711` になります。ファイルサイズの検証にお使いください。
 
@@ -103,7 +103,7 @@ VirtualBoxのメニューから 「ファイル」→「アップデートを確
 
     <img src="img/vb7.1_01.png" width="70%">
 
-- 「ソース」の「ファイル」に、ダウンロードした **L4N-2204-ABiS-25-20241207.ova** を指定します。
+- 「ソース」の「ファイル」に、ダウンロードした **L4N-2204-ABiS-25-20241207.ova** を指定します(スクリーンショットは1201.ovaとなっていますが、アップデートしましたので、1207.ovaが正しいです)。
 
     <img src="img/vb7.1_02.png" width="60%">
 
