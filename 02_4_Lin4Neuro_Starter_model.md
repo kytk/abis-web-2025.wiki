@@ -1,12 +1,10 @@
-アミュレット社から[Lin4Neuro Starter model](https://www.amulet.co.jp/solutions/lin4neuro_starter/)が発売されています(2023年12月現在、税込み187000円、ディスプレイ、キーボード、マウス別)。アミュレット社の厚意で、ABiSチュートリアル用にセットアップが完了したものをご準備いただけます。上記のリンクから見積もりをとる際、「ご質問・ご要望等」に、「2024年1月〜3月のABiS MRI画像解析チュートリアルに使用する設定でお願いします」と記載してください。なお、納期は1週間かかりますので、注文される場合は、早めにご注文ください。
+アミュレット社から[Lin4Neuro Starter model](https://www.amulet.co.jp/solutions/lin4neuro_starter/)が発売されています(2024年12月現在、税込み188320円、ディスプレイ、キーボード、マウス別)。アミュレット社の厚意で、ABiSチュートリアル用にセットアップが完了したものをご準備いただけます。上記のリンクから見積もりをとる際、「ご質問・ご要望等」に、「2025年1月〜3月のABiS MRI画像解析チュートリアルに使用する設定でお願いします」と記載してください。なお、納期は1週間かかりますので、注文される場合は、早めにご注文ください。
 
 COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット社からは報酬を受けていません。アミュレット社は、Lin4Neuroの目指す精神に賛同してくださり、Lin4Neuroがプリインストールされたハードウェアを出荷してくださっています。
 
 ## Powerstep Tower for Lin4Neuro, Lin4Neuro Starter model をすでにご購入の方へのインストラクション
 
-### 2月17日: FreeSurfer
-
-
+### FreeSurfer
 
 ### FreeSurferのインストール
 - リポジトリのアップデートをお願いします。以下をコピペしてください。
@@ -131,18 +129,18 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     ./fs7_dl_mcr2019b.sh
     ```
 
-### 2月18日: 拡散MRI
+### 拡散MRI
 
 ## NODDI toolbox
 
-### Matlab Runtime R2022b の入手
+### Matlab Runtime R2024b の入手
 
 - ターミナルに以下を入力し、Matlab Runtime R2022b を入手します。
 
     ```
     codename=$(lsb_release -c | cut -f 2)
     cd ~/git/lin4neuro-${codename}/installer-scripts
-    ./mcr_R2022b_installer.sh
+    ./mcr_R2024b_installer.sh
     ```
 
 ### NODDI toolbox のインストール
@@ -151,24 +149,40 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
 
     ```
     cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/NODDI_linux.zip
-    sudo unzip NODDI_linux.zip -d /usr/local/
+    curl -O https://www.nemotos.net/l4n-abis/NODDI_jammy_R2024b.zip
+    sudo unzip NODDI_jammy_R2024b.zip -d /usr/local/
     ```  
 
 ### NODDI Toolbox の確認
 
 - 以下で確認します
     ```
-    /usr/local/NODDI/run_noddi.sh
+    /usr/local/NODDI/run_NODDIGUITool.sh /usr/local/MATLAB/MCR/R2024b/
+
     ```
 
-- 以下のようなメッセージが出ます
+- 以下のような画面が出ればOKです。
+
+    <img src=img/noddi_toolbox_linux.png width="60%">
+
+- 最後に以下を行い、`noddi` というコマンドで立ち上がるようにします。
+
     ```
-    Usage:
-    /usr/local/NODDI/run_noddi.sh <deployedMCRroot> args
+    echo >> ~/.bash_aliases
+    echo '# NODDI toolbox' >> ~/.bash_aliases
+    echo "alias noddi='/usr/local/NODDI/run_NODDIGUITool.sh /usr/local/MATLAB/MCR/R2024b/'" >> ~/.bash_aliases
+    source ~/.bashrc
+
     ```
 
-### 3月9日: 安静時fMRI
+- ターミナルを一度閉じ、改めて起動して、以下のコマンドで NODDI toolbox の画面が起動するか確認してください。
+
+    ```
+    noddi
+
+    ```
+
+### 安静時fMRI
 
 ### CONN standalone のインストール
 
@@ -177,7 +191,9 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     ```
     codename=$(lsb_release -c | cut -f 2)
     cd ~/git/lin4neuro-${codename}/installer-scripts
-    ./conn22a_installer_R2022b.sh
+    ./conn22v2407_installer_R2024b.sh
+    source ~/.bashrc
+
     ```
 
 ### CONN standalone の確認
@@ -188,7 +204,7 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     conn
     ```
 
-### 3月10日: タスクfMRI
+### タスクfMRI
 
 ### SPM12 standalone のインストール
 
@@ -198,31 +214,17 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     ls /usr/local | grep spm12_standalone
     ```
 
-- これで `spm12_standalone` と出力されたら、SPMは入っています。何もする必要はありません。入っていない場合に以下を実行してください。
+- これで `spm12_standalone` と出力されたら、SPMは入っています。何もする必要はありません。入っていない場合に以下を実行してください。SPMの最初の画面が立ち上がるので、"Quit"で一度閉じてください。
 
-
-
-- 以下で spm12 standalone をインストールします。lin4neuro-focal (20.04) と lin4neuro-jammy (22.04) で入れるものが違うのでご注意ください。
-
-- まず、focal か jammy かどちらか判別します。
 
     ```
-    lsb_release -c
-    ```
-
-- focal の方は以下を行ってください。適宜パスワードを聞かれたら、パスワードを入力してください。
-
-    ```
-    cd ~/git/lin4neuro-focal/installer-scripts
-    spm12_installer_v99.sh
-    ```
-
-- jammy の方は以下を行ってください。    
+    codename=$(lsb_release -c | cut -f 2)
+    cd ~/git/lin4neuro-${codename}/installer-scripts
+    ./spm12_installer_R2024b.sh 
+    source ~/.bashrc
 
     ```
-    cd ~/git/lin4neuro-jammy/installer-scripts
-    spm12_installer_R2022b.sh
-    ```
+
 ### SPM12 standalone の確認
 
 - 以下でSPMが起動するか確認します。
