@@ -54,14 +54,14 @@
 
 以下からダウンロードしてください。約30GBありますのでダウンロードには時間がかかります。Dropbox Transfer というシステムを利用しています。
 
-- [L4N-2204-ABiS-25-20241201.ova](https://www.dropbox.com/t/nXmOQrW3WwX2xII5) のダウンロード
+- [L4N-2204-ABiS-25-20241207.ova](https://www.dropbox.com/t/mROLh9sHSC2z1lvr) のダウンロード
 
     <img src="img/dropbox_transfer.png" width="40%">
 
-- L4N-2204-ABiS-25-20241201.ovaのmd5値は、`e52e92f70e7d6155e1de8a7e350383ea` に
+- L4N-2204-ABiS-25-20241207.ovaのmd5値は、`7405f4977197b9f45eedb87bf6db1711` に
 なります。ファイルサイズの検証にお使いください。
 
-    - ターミナルから、`openssl md5 L4N-2204-ABiS-25-20241201.ova` で確認できます。
+    - ターミナルから、`openssl md5 L4N-2204-ABiS-25-20241207.ova` で確認できます。
 
 
 <a id="anchorD"></a>
@@ -84,13 +84,13 @@
 
 ## Lin4Neuro仮想アプライアンスのインポート (所要時間約15分) 
 
-- ダウンロードした仮想アプライアンス (L4N-2204-ABiS-25-20241201.ova) を用いて仮想マシンをインポートします。
+- ダウンロードした仮想アプライアンス (L4N-2204-ABiS-25-20241207.ova) を用いて仮想マシンをインポートします。
 
 - VirtualBoxのメニューから **インポート** をクリックします。
 
     <img src="img/macOS_vb7.1_01.png" width="70%">
 
-- 「ソース」の「ファイル」に、ダウンロードした **L4N-2204-ABiS-25-20241201.ova** を指定します。
+- 「ソース」の「ファイル」に、ダウンロードした **L4N-2204-ABiS-25-20241207.ova** を指定します。
 
     <img src="img/macOS_vb7.1_02.png" width="60%">
 
