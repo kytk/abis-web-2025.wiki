@@ -526,7 +526,7 @@
 
 - 以下の画面が出ればOKです。
 
-    【要　図の挿入】
+    <img src="img/noddi_toolbox_macOS.png" width="50%">
 
 ----
 
