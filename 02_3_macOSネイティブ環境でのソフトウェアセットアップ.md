@@ -142,7 +142,7 @@
     (python-abis) ユーザ名@ホスト名:~$
     ```
 
-### PyDicom, Python-gdcm, dcm2bids, heudiconv, Numpy, Jupyterのインストール
+### PyDicom, Python-gdcm, heudiconv, Numpy, Jupyterのインストール
 - 以下のようにしてpydicom, python-gdcm, heudiconv, numpy, Jupyter notebook をインストールします。なお、2024年に abisチュートリアル を受講した方もコピペすることで、アップデートできます。
 
     ```
