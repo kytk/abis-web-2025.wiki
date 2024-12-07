@@ -143,47 +143,25 @@
     ```
 
 ### PyDicom, Python-gdcm, dcm2bids, heudiconv, Numpy, Jupyterのインストール
-- 以下のようにしてpydicom, python-gdcm, heudiconv, numpy をインストールします。
+- 以下のようにしてpydicom, python-gdcm, heudiconv, numpy, Jupyter notebook をインストールします。なお、2024年に abisチュートリアル を受講した方もコピペすることで、アップデートできます。
 
     ```
-    python3 -m pip install --upgrade pip
-    pip install pydicom python-gdcm heudiconv numpy
-
-    ```
-
-- さらに以下により、jupyter用のbashとoctaveカーネルをインストールします。
-    ```
-    pip install jupyter notebook
-    pip install bash_kernel
+    python3 -m pip install -U pip
+    pip install -U pydicom python-gdcm heudiconv numpy
+    pip install -U jupyter notebook
+    pip install -U bash_kernel
     python3 -m bash_kernel.install
-    pip install octave_kernel
+    pip install -U octave_kernel
 
     ```
-
-
 
 - これで、クリーンなPython環境が構築できます。以下のコマンドで、仮想環境を終了します。
+
     ```
     deactivate
 
     ```
 
-### PyDicom, Python-gdcm, dcm2bids, heudiconv, Numpy, Jupyterのアップデート
-- 2024年のチュートリアルで仮想環境を構築した方は、これをアップデートします。
-- ターミナルから以下をタイプしてください。`pip install -U パッケージ名` でアップデートができます。-U と --upgrade は同じ意味です。
-
-    ```
-    source ~/abis/python-abis/bin/activate
-    python -m pip install -U pip
-    pip install -U pydicom python-gdcm heudiconv numpy
-    pip install -U jupyter notebook bash_kernel octave_kernel
-    ```
-
-- アップデートが終わったら、以下のコマンドで、仮想環境を終了します。
-    ```
-    deactivate
-
-    ```
 ----
 
 
