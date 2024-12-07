@@ -389,6 +389,16 @@
 
 - 2と入力し、Enterを押すと、パスが設定されます。
 
+- ターミナルを一度閉じ、改めて開けてから以下をコピペしてください。
+
+    ```
+    check_kn-scirpts.sh
+
+    ```
+
+- `kn-scripts is properly set up.` と表示されれば正しく設定されています。
+
+
 ----
 
 ## MRtrix3 【CPU共通】【バージョン指定なし】
@@ -480,7 +490,7 @@
 - 以下で/opt/standalone を準備します。
 
     ```
-    sudo mkdir /opt/standalone
+    [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
     sudo chown $USER /opt/standalone
     ```
 
