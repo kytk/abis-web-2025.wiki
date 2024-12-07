@@ -127,7 +127,7 @@
     ユーザ名@ホスト名:~$
     ```
 
-- ホームディレクトリの下に abis を作成し、その下に仮想環境 python-abis を作成します（2024年にこの作業をやった方は、下のアップデートのところまで移動してください）。
+- ホームディレクトリの下に abis を作成し、その下に仮想環境 python-abis を作成します（2024年にこの作業をやった方は、次の「Pythonのライブラリのインストール」のところまで移動してください）。
 
     ```
     [ -d ~/abis ] || mkdir ~/abis
@@ -162,7 +162,6 @@
     ```
 
 ----
-
 
 ## Octave 【CPU共通】【バージョン指定なし】
 ### Octaveのインストール
@@ -391,7 +390,7 @@
 - ターミナルを一度閉じ、改めて開けてから以下をコピペしてください。
 
     ```
-    check_kn-scirpts.sh
+    check_kn-scripts.sh
 
     ```
 
@@ -480,9 +479,11 @@
 
     ```
 
-- ダウンロードフォルダにある MATLAB_Runtime_R2022b_Update_7_mac?64.dmg をダブルクリックします。 "?" は Intel macでは "i" Apple siliconでは "a" となっています。
+- ダウンロードフォルダにある MATLAB_Runtime_R2024b_Update_2_mac?64.dmg をダブルクリックします。 "?" は Intel macでは "i" Apple siliconでは "a" となっています。
 
 - InstallForMacOSX をダブルクリックします。**インストール先はデフォルトの /Applications/MATLAB/MATLAB_Runtime/R2024b のまま変更しないでください**。
+
+- ダブルクリックしてから実際にインストーラーが立ち上がるまで5-10分ほどかかります。辛抱強く待ってください。
 
 ### /opt/standalone の準備
 
@@ -523,7 +524,7 @@
     noddi
     ```
 
-- 以下の画面が出ればOKです。
+- 以下の画面が出ればOKです。なお、初回はしばらく時間がかかりますが、2回目以降は短時間で立ち上がるようになります。
 
     <img src="img/noddi_toolbox_macOS.png" width="50%">
 
