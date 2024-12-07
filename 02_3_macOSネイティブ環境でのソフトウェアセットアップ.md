@@ -546,19 +546,24 @@
 
     ```
 
-- チュートリアルで使うスクリプト集も手に入れます。ホームディレクトリの下に git フォルダを作成し、その下に入手します。
+- チュートリアルで使うスクリプト集も手に入れます。ホームディレクトリの下に git フォルダを作成し、その下に入手します。2024年のチュートリアルで使った方も以下のコマンドでアップデートできるので実行してください。
 
     ```
-    [ ! -d ~/git ] && mkdir ~/git
+    [[ -d ~/git ]] || mkdir ~/git
     cd ~/git
-    git clone https://gitlab.com/kytk/fs-scripts.git
+    if [[ -d fs-scripts ]]; then
+      cd fs-scripts
+      git pull
+    else
+      git clone https://gitlab.com/kytk/fs-scripts.git
+    fi
 
     ```
 
 - パスを設定します。
 
     ```
-    cd fs-scripts
+    cd ~/git/fs-scripts
     bash addpath.sh
 
     ```
@@ -574,12 +579,12 @@
 
 - 2と入力し、Enterを押すと、パスが設定されます。
 
-### FreeSurferの確認
+### FreeSurfer および スクリプト集のセットアップの確認
 
 - ターミナルを新しく立ち上げた上で以下のコマンドをタイプしてください。
 
     ```
-    fs_check_install.sh &
+    fs_check_install.sh
 
     ```
 
