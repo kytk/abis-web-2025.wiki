@@ -54,11 +54,11 @@
 
 以下からダウンロードしてください。約30GBありますのでダウンロードには時間がかかります。Dropbox Transfer というシステムを利用しています。
 
-- [L4N-2204-ABiS-25-20241207.ova](https://www.dropbox.com/t/mROLh9sHSC2z1lvr) のダウンロード
+- [L4N-2204-ABiS-25-20241207.ova](https://www.dropbox.com/t/7EW3gu92ir90jZqb) のダウンロード
 
     <img src="img/dropbox_transfer_1207.png" width="40%">
 
-- L4N-2204-ABiS-25-20241207.ovaのmd5値は、`7405f4977197b9f45eedb87bf6db1711` に
+- L4N-2204-ABiS-25-20241207.ovaのmd5値は、`8e0862593a4e2809c581a6c8b101ee70` に
 なります。ファイルサイズの検証にお使いください。
 
     - ターミナルから、`openssl md5 L4N-2204-ABiS-25-20241207.ova` で確認できます。
