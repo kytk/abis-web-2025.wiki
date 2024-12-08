@@ -485,8 +485,8 @@
 
     <img src="img/matlab_java_macOS_arm64.png" width="60%">
 
-- この場合は、画面にある "Javaランタイムをインストール" もしくは、[こちらのリン>ク](https://jp.mathworks.com/support/requirements/apple-silicon.html?s_tid=pi_mr
-i_macajre_R2024b_maca64)からAmazon Corretto 11 をインストールしてください。
+- この場合は、画面にある "Javaランタイムをインストール" もしくは、 [こちらのリンク](https://jp.mathworks.com/support/requirements/apple-silicon.html?s_tid=pi_mr
+i_macajre_R2024b_maca64) からAmazon Corretto 11 をインストールしてください。
 
     <img src="img/amazon_corretto.png" width="60%">
 
@@ -699,7 +699,7 @@ i_macajre_R2024b_maca64)からAmazon Corretto 11 をインストールしてく�
 
     <img src="img/matlab_java_macOS_arm64.png" width="60%">
 
-- この場合は、画面にある "Javaランタイムをインストール" もしくは、[こちらのリンク](https://jp.mathworks.com/support/requirements/apple-silicon.html?s_tid=pi_mri_macajre_R2024b_maca64)からAmazon Corretto 11 をインストールしてください。
+- この場合は、画面にある "Javaランタイムをインストール" もしくは、 [こちらのリンク](https://jp.mathworks.com/support/requirements/apple-silicon.html?s_tid=pi_mri_macajre_R2024b_maca64) からAmazon Corretto 11 をインストールしてください。
 
     <img src="img/amazon_corretto.png" width="60%">
 
