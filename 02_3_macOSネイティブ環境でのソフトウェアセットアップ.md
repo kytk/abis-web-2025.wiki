@@ -514,7 +514,7 @@
       unzip NODDI_standalone_maca_R2024b.zip -d /opt/standalone/
     fi
     rm -rf /opt/standalone/__MACOSX
-
+    echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/NODDI_standalone/NODDIGUITool.app/Contents/Resources/java.opts
     echo '' >> ~/.zprofile
     echo '# NODDI toolbox' >> ~/.zprofile
     echo "alias noddi='/opt/standalone/NODDI_standalone/run_NODDIGUITool.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
