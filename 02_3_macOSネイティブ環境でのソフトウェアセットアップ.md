@@ -78,15 +78,10 @@
 
     ```
 
-- その後、以下をコピペします。
+- 最後にターミナルに `Next steps:` という表示が出てくるはずです。そこにある3行をターミナルにコピペしてください。(個人によってコマンドが変わるのでここには記載しません)
 
-    ```
-    echo >> ~/.zprofile
-    echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zprofile
-    eval "$(/usr/local/bin/brew shellenv)"
-    source ~/.zprofile
+- その後、ターミナルを一度閉じ、再度起動してください。
 
-    ```
 
 - すでにHomebrewをインストールされている方は以下によってアップデートしてください。
 
@@ -473,7 +468,7 @@
       curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
       unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
     else
-    　　curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
+      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
       unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
     fi
 
@@ -481,9 +476,19 @@
 
 - ダウンロードフォルダにある MATLAB_Runtime_R2024b_Update_2_mac?64.dmg をダブルクリックします。 "?" は Intel macでは "i" Apple siliconでは "a" となっています。
 
-- InstallForMacOSX をダブルクリックします。**インストール先はデフォルトの /Applications/MATLAB/MATLAB_Runtime/R2024b のまま変更しないでください**。
+- InstallForMacOSX をダブルクリックします。**インストール先はデフォルトの /Applications/MATLAB/MATLAB_Runtime/ のまま変更しないでください**。
 
 - ダブルクリックしてから実際にインストーラーが立ち上がるまで5-10分ほどかかります。辛抱強く待ってください。
+
+### Javaランタイムのインストール
+- Apple silicon の方はMatlab Runtime のインストール後に以下の画面が出ることがあります。
+
+    <img src="img/matlab_java_macOS_arm64.png" width="60%">
+
+- この場合は、画面にある "Javaランタイムをインストール" もしくは、以下のリンクからAmazon Corretto 11 をインストールしてください。
+
+    <img src="img/amazon_corretto.png" width="60%">
+
 
 ### /opt/standalone の準備
 
@@ -537,7 +542,7 @@
 
 ### FreeSurferのインストール
 
-- 以下でFreeSurfer 7.4.1のセットアップスクリプトを入手し、インストールを実行します。
+- 以下でFreeSurfer 7.4.1のセットアップスクリプトを入手し、インストールを実行します。ダウンロードに2時間以上かかることもざらではありませんので、待ってください。
 
     ```
     cd ~/Downloads
@@ -677,7 +682,7 @@
       curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
       unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
     else
-    　　curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
+      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
       unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
     fi
 
@@ -685,7 +690,17 @@
 
 - ダウンロードフォルダにある MATLAB_Runtime_R2024b_Update_2_mac{a,i}64.dmg をダブルクリックします。
 
-- InstallForMacOSX をダブルクリックします。**インストール先はデフォルトのまま変更しないでください**。
+- InstallForMacOSX をダブルクリックします。**インストール先はデフォルトのまま変更しないでください**。ダブルクリックしてから実際にインストーラーが立ち上がるまで5-10分ほどかかります。辛抱強く待ってください。
+
+### Javaランタイムのインストール
+
+- Apple silicon の方はMatlab Runtime のインストール後に以下の画面が出ることがあります。
+
+    <img src="img/matlab_java_macOS_arm64.png" width="60%">
+
+- この場合は、画面にある "Javaランタイムをインストール" もしくは、以下のリンクからAmazon Corretto 11 をインストールしてください。
+
+    <img src="img/amazon_corretto.png" width="60%">
 
 ### SPM12 standalone のインストール
 
