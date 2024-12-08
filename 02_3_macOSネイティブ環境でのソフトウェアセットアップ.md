@@ -718,6 +718,7 @@
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maca_R2024b.zip
       unzip spm12_standalone_maca_R2024b.zip -d /opt/standalone/
     fi
+    echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/spm12_standalone/spm12.app/Contents/Resources/java.opts
     echo "" >> ~/.zprofile
     echo "# Alias for SPM12" >> ~/.zprofile
     echo "alias spm='/opt/standalone/spm12_standalone/run_spm12.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
@@ -751,6 +752,7 @@
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maca_R2024b.zip
       unzip conn22v2407_standalone_maca_R2024b.zip -d /opt/standalone
     fi
+    echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/conn22v2407_standalone/conn.app/Contents/Resources/java.opts
     echo "" >> ~/.zprofile
     echo "# Alias for CONN 22v2407" >> ~/.zprofile
     echo "alias conn='/opt/standalone/conn22v2407_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
