@@ -208,10 +208,10 @@
 
 ----
 
-## dcm2niix 【CPU共通】【バージョン v1.0.20240202】
+## dcm2niix 【CPU共通】【バージョン v1.0.20241208】
 ### dcm2niix のインストール
 - 最新版のdcm2iix は以下のリンクから入手できます。
-    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20240202/dcm2niix_mac.zip
+    - https://github.com/rordenlab/dcm2niix/releases/download/v1.0.20241208/dcm2niix_mac.zip
 
 - Safariでダウンロードするとzipは既に展開されるかもしれません。ターミナルから以下のようにしてください。
 
