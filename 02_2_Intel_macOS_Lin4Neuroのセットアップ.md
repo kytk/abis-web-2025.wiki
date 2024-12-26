@@ -54,7 +54,7 @@
 
 以下からダウンロードしてください。約30GBありますのでダウンロードには時間がかかります。Dropbox Transfer というシステムを利用しています。
 
-- [L4N-2204-ABiS-25-20241208.ova](https://www.dropbox.com/t/7EW3gu92ir90jZqb) のダウンロード
+- [L4N-2204-ABiS-25-20241208.ova](https://www.dropbox.com/t/ckUO8Qh851x7x8xp) のダウンロード
 
     <img src="img/dropbox_transfer_1208.png" width="40%">
 
