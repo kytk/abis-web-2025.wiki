@@ -367,7 +367,7 @@
 
     ```
     cd ~/git/kn-scripts
-    bash addpath.sh
+    bash kn_addpath.sh
 
     ```
 
@@ -569,7 +569,7 @@
 
     ```
     cd ~/git/fs-scripts
-    bash addpath.sh
+    bash fs_addpath.sh
 
     ```
 
