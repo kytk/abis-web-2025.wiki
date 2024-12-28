@@ -371,16 +371,13 @@
 
     ```
 
-- こうすると、以下のように質問されます。
+- こうすると、以下のように表示されます。
 
     ```
-    Which OS are you using? Select number.
-    1) Linux
-    2) macOS
-    3) quit 
+    PATH for kn-scripts was added to /Users/ユーザ名/.zprofile
+    Please restart your terminal or run: source /Users/ユーザ名/.zprofile
     ```
 
-- 2と入力し、Enterを押すと、パスが設定されます。
 
 - ターミナルを一度閉じ、改めて開けてから以下をコピペしてください。
 
@@ -573,16 +570,13 @@
 
     ```
 
-- こうすると、以下のように質問されます。
+- こうすると、以下のように表示されます。
 
     ```
-    Which OS are you using? Select number.
-    1) Linux
-    2) macOS
-    3) quit 
+    PATH for fs-scripts was added to /Users/ユーザ名/.zprofile
+    Please restart your terminal or run: source /Users/ユーザ名/.zprofile
     ```
 
-- 2と入力し、Enterを押すと、パスが設定されます。
 
 ### FreeSurfer および スクリプト集のセットアップの確認
 
@@ -593,7 +587,7 @@
 
     ```
 
-- Freeviewが起動します。
+- Freeviewが起動します。以下のように表示されれば大丈夫です。
 
     <img src="img/freeview.png" width="50%">
 
