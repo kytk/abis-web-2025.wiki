@@ -378,6 +378,12 @@
     Please restart your terminal or run: source /Users/ユーザ名/.zprofile
     ```
 
+- 過去にチュートリアルに参加されている方は、以下のように出るかもしれません。これはこれで問題ありません。
+
+    ```
+    PATH for kn-scripts already exists in /Users/ユーザ名/.zprofile
+    ```
+
 
 - ターミナルを一度閉じ、改めて開けてから以下をコピペしてください。
 
@@ -575,6 +581,12 @@
     ```
     PATH for fs-scripts was added to /Users/ユーザ名/.zprofile
     Please restart your terminal or run: source /Users/ユーザ名/.zprofile
+    ```
+
+- 過去にチュートリアルに参加されている方は、以下のように出るかもしれません。これはこれで問題ありません。
+
+    ```
+    PATH for fs-scripts already exists in /Users/ユーザ名/.zprofile
     ```
 
 
