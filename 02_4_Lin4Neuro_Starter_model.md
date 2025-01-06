@@ -90,26 +90,16 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
 - パスの設定をします。
 
     ```
-    ./addpath.sh
+    ./fs_addpath.sh
     ```
 
 - そうすると、以下の表示になります。
 
     ```
-    Which OS are you using? Select number.
-    1) Linux
-    2) MacOS
-    3) quit
-    #? 
+    PATH for fs-scripts was added to /home/ユーザ名/.bash_aliases
+    Please restart your terminal or run: source /home/ユーザ名/.bashrc
     ```
 
-- 1 をタイプしてEnterを押すと、以下の表示になります。
-
-    ```
-    #? 1
-    PATH for fs-scripts was added to ~/.bash_aliases
-    Please close the terminal, re-open and run checkpath.sh.
-    ```
 
 - ターミナルを閉じて、またターミナルを起動し、以下を実行します。
 
