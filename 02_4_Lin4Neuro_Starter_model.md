@@ -141,7 +141,7 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     cd ~/Downloads
     curl -O https://www.nemotos.net/l4n-abis/NODDI_jammy_R2024b.zip
     sudo unzip NODDI_jammy_R2024b.zip -d /usr/local/
-    ```  
+    ```
 
 ### NODDI Toolbox の確認
 
@@ -222,5 +222,51 @@ COI: 根本清貴は、Lin4Neuroを開発していますが、アミュレット
     ```
     spm
     ```
+
+## kn-scripts
+- kn-scripts は講師の根本がチュートリアルのみならず、様々な脳画像解析のためのスクリプトを公開しているリポジトリです。チュートリアルでも使用しますので、以下でセットアップします。
+
+    ```
+    [[ ! -d ~/git ]] && mkdir ~/git
+    cd ~/git
+    if [[ -d kn-scripts ]]; then
+      cd kn-scripts
+      git pull
+    else
+      git clone https://gitlab.com/kytk/kn-scripts.git
+    fi
+
+    ```
+
+- パスを設定します。
+
+    ```
+    cd ~/git/kn-scripts
+    bash kn_addpath.sh
+
+    ```
+
+- こうすると、以下のように表示されます。
+
+    ```
+    PATH for kn-scripts was added to /home/ユーザ名/.bash_aliases
+    Please restart your terminal or run: source /home/ユーザ名/.bash_aliases
+    ```
+
+- 過去にチュートリアルに参加されている方は、以下のように出るかもしれません。これはこれで問題ありません。
+
+    ```
+    PATH for kn-scripts already exists in /home/ユーザ名/.bash_aliases
+    ```
+
+
+- ターミナルを一度閉じ、改めて開けてから以下をコピペしてください。
+
+    ```
+    check_kn-scripts.sh
+
+    ```
+
+- `kn-scripts is properly set up.` と表示されれば正しく設定されています。
 
 
