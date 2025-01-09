@@ -80,6 +80,15 @@
 
 - 最後にターミナルに `Next steps:` という表示が出てくるはずです。そこにある3行をターミナルにコピペしてください。(個人によってコマンドが変わるのでここには記載しません)
 
+    - なお、以下の場合は、何もしなくて大丈夫です。
+
+        ```
+        ==> Next steps:
+        - Run brew help to get started
+        - Further documentation:
+            https://docs.brew.sh
+        ```
+
 - その後、ターミナルを一度閉じ、再度起動してください。
 
 
