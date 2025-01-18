@@ -335,7 +335,7 @@
     if [ $cpu = 'x86_64' ]; then
       /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
     else
-      /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5 \
+      sudo /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5 \
        --miniconda https://anaconda.org/conda-forge/micromamba/2.0.5/download/osx-arm64/micromamba-2.0.5-0.tar.bz2
     fi
 
