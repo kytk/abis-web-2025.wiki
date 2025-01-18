@@ -330,7 +330,7 @@
 
     ```
     cd ~/Downloads
-    curl -O https://www.nemotos.net/l4n-abis/macOS_2025/fslinstaller.py
+    curl -O https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/releases/fslinstaller.py
     cpu=$(uname -m)
     if [ $cpu = 'x86_64' ]; then
       /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
