@@ -48,6 +48,18 @@
 <a id="anchor3"></a>
 ## ソフトウェア毎のインストールおよび確認方法
 
+## 自分のシェルの確認
+- ターミナルに以下をコピペします。
+
+    ```
+    echo $SHELL
+
+    ```
+
+- この結果が、`/bin/zsh` ならば、zsh を使っています。このまま進めてください。
+- `/bin/bash` ならば、 bash を使っています。以下のコマンドで .zprofile となっているところは、.bash_profile に書き換える必要があります。注意してください。
+
+
 ## git 【CPU共通】【バージョン指定なし】
 
 ### gitのインストール
@@ -134,7 +146,7 @@
 - ホームディレクトリの下に abis を作成し、その下に仮想環境 python-abis を作成します（2024年にこの作業をやった方は、次の「Pythonのライブラリのインストール」に進んでください）。
 
     ```
-    [ -d ~/abis ] || mkdir ~/abis
+    mkdir -p ~/abis
     cd ~/abis
     python3 -m venv python-abis
     source python-abis/bin/activate
@@ -331,19 +343,18 @@
     ```
     cd ~/Downloads
     curl -O https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/releases/fslinstaller.py
-    cpu=$(uname -m)
-    if [ $cpu = 'x86_64' ]; then
-      /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
-    else
+    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
+    if [ $cpu = 'Apple' ]; then
       sudo /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5 \
-       --miniconda https://anaconda.org/conda-forge/micromamba/2.0.5/download/osx-arm64/micromamba-2.0.5-0.tar.bz2
+        --miniconda https://anaconda.org/conda-forge/micromamba/2.0.5/download/osx-arm64/micromamba-2.0.5-0.tar.bz2
+    else
+      /usr/bin/python3 fslinstaller.py -d /usr/local/fsl --num_retry 5
     fi
 
     ```
 
-
-
 - インストール完了後、FSLの設定は .zprofile に記載されます。これが終わったら一度ログアウトし、再びログインします。
+
 
 ### FSLの確認
 - ターミナルから以下をタイプします。
@@ -363,7 +374,7 @@
 - kn-scripts は講師の根本がチュートリアルのみならず、様々な脳画像解析のためのスクリプトを公開しているリポジトリです。チュートリアルでも使用しますので、以下でセットアップします。
 
     ```
-    [[ ! -d ~/git ]] && mkdir ~/git
+    mkdir -p ~/git
     cd ~/git
     if [[ -d kn-scripts ]]; then
       cd kn-scripts
@@ -437,18 +448,17 @@
 
     ```
     cd ~/Downloads
-    cpu=$(uname -a | awk '{ print $NF }')
-    if [ $cpu = 'x86_64' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_maci64.zip
-      unzip ANTS_maci64.zip -d ~/
-    else
+    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
+    if [ $cpu = 'Apple' ]; then
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_arm64.zip
       unzip ANTS_arm64.zip -d ~/
+    else
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_maci64.zip
+      unzip ANTS_maci64.zip -d ~/
     fi
-    grep '$HOME/ANTS/install/bin' ~/.zprofile > /dev/null
-    if [ $? -eq 1 ]; then
-      echo "" >> ~/.zprofile
-      echo "#ANTs" >> ~/.zprofile
+    if ! grep -q '$HOME/ANTS/install/bin' ~/.zprofile; then
+      echo  >> ~/.zprofile
+      echo '# ANTs' >> ~/.zprofile
       echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.zprofile
       echo 'export PATH=$PATH:$ANTSPATH' >> ~/.zprofile
     fi
@@ -477,13 +487,13 @@
 
     ```
     cd ~/Downloads
-    cpu=$(uname -a | awk '{ print $NF }')
-    if [ $cpu = 'x86_64' ]; then
-      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-    else
+    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
+    if [ $cpu = 'Apple' ]; then
       curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
       unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
+    else
+      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
     fi
 
     ```
@@ -509,7 +519,7 @@
 - 以下で/opt/standalone を準備します。
 
     ```
-    [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
+    sudo mkdir -p /opt/standalone
     sudo chown $USER /opt/standalone
     ```
 
@@ -519,17 +529,17 @@
 
     ```
     cd ~/Downloads
-    cpu=$(uname -a | awk '{ print $NF }')
-    if [ $cpu = 'x86_64' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maci_R2024b.zip
-      unzip NODDI_standalone_maci_R2024b.zip -d /opt/standalone/
-    else
+    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
+    if [ $cpu = 'Apple' ]; then
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maca_R2024b.zip
       unzip NODDI_standalone_maca_R2024b.zip -d /opt/standalone/
+    else
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/NODDI_standalone_maci_R2024b.zip
+      unzip NODDI_standalone_maci_R2024b.zip -d /opt/standalone/
     fi
     rm -rf /opt/standalone/__MACOSX
     echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/NODDI_standalone/NODDIGUITool.app/Contents/Resources/java.opts
-    echo '' >> ~/.zprofile
+    echo >> ~/.zprofile
     echo '# NODDI toolbox' >> ~/.zprofile
     echo "alias noddi='/opt/standalone/NODDI_standalone/run_NODDIGUITool.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
     
@@ -568,7 +578,7 @@
 - チュートリアルで使うスクリプト集も手に入れます。ホームディレクトリの下に git フォルダを作成し、その下に入手します。2024年のチュートリアルで使った方も以下のコマンドでアップデートできるので実行してください。
 
     ```
-    [[ -d ~/git ]] || mkdir ~/git
+    mkdir -p ~/git
     cd ~/git
     if [[ -d fs-scripts ]]; then
       cd fs-scripts
@@ -667,7 +677,7 @@
     unzip conn22v2407.zip -d conn22v2407
     cd conn22v2407
     mv conn conn22v2407
-    [[ ! -d ~/conn ]] && mkdir ~/conn
+    mkdir -p ~/conn
     cp -r conn22v2407 ~/conn/
 
     ```
@@ -694,13 +704,13 @@
 
     ```
     cd ~/Downloads
-    cpu=$(uname -a | awk '{ print $NF }')
-    if [ $cpu = 'x86_64' ]; then
-      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
-    else
+    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
+    if [ $cpu = 'Apple' ]; then
       curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maca64/MATLAB_Runtime_R2024b_Update_2_maca64.dmg
       unzip MATLAB_Runtime_R2024b_Update_2_maca64.dmg.zip
+    else
+      curl -O https://ssd.mathworks.com/supportfiles/downloads/R2024b/Release/2/deployment_files/installer/complete/maci64/MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
+      unzip MATLAB_Runtime_R2024b_Update_2_maci64.dmg.zip
     fi
 
     ```
@@ -724,19 +734,19 @@
 - 以下のスクリプトをターミナルにコピペすることで /opt/standalone の下にインストールします。
 
     ```
-    [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
+    sudo mkdir -p /opt/standalone
     sudo chown $USER /opt/standalone
     cd ~/Downloads
-    cpu=$(uname -a | awk '{ print $NF }')
-    if [ $cpu = 'x86_64' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maci_R2024b.zip
-      unzip spm12_standalone_maci_R2024b.zip -d /opt/standalone/
-    else
+    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
+    if [ $cpu = 'Apple' ]; then
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maca_R2024b.zip
       unzip spm12_standalone_maca_R2024b.zip -d /opt/standalone/
+    else
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/spm12_standalone_maci_R2024b.zip
+      unzip spm12_standalone_maci_R2024b.zip -d /opt/standalone/
     fi
     echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/spm12_standalone/spm12.app/Contents/Resources/java.opts
-    echo "" >> ~/.zprofile
+    echo >> ~/.zprofile
     echo "# Alias for SPM12" >> ~/.zprofile
     echo "alias spm='/opt/standalone/spm12_standalone/run_spm12.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
 
@@ -758,19 +768,19 @@
 - 以下のスクリプトをターミナルにコピペすることで /opt/standalone の下にインストールします。
 
     ```
-    [[ -d /opt/standalone ]] || sudo mkdir /opt/standalone
+    sudo mkdir -p /opt/standalone
     sudo chown $USER /opt/standalone
     cd ~/Downloads
-    cpu=$(uname -a | awk '{ print $NF }')
-    if [ $cpu = 'x86_64' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maci_R2024b.zip
-      unzip conn22v2407_standalone_maci_R2024b.zip -d /opt/standalone
-    else
+    cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
+    if [ $cpu = 'Apple' ]; then
       curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maca_R2024b.zip
       unzip conn22v2407_standalone_maca_R2024b.zip -d /opt/standalone
+    else
+      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/conn22v2407_standalone_maci_R2024b.zip
+      unzip conn22v2407_standalone_maci_R2024b.zip -d /opt/standalone
     fi
     echo '-XX:ReservedCodeCacheSize=256m' > /opt/standalone/conn22v2407_standalone/conn.app/Contents/Resources/java.opts
-    echo "" >> ~/.zprofile
+    echo >> ~/.zprofile
     echo "# Alias for CONN 22v2407" >> ~/.zprofile
     echo "alias conn='/opt/standalone/conn22v2407_standalone/run_conn.sh /Applications/MATLAB/MATLAB_Runtime/R2024b'" >> ~/.zprofile
 
