@@ -450,10 +450,10 @@
     cd ~/Downloads
     cpu=$(sysctl -n machdep.cpu.brand_string | awk '{print $1}')
     if [ $cpu = 'Apple' ]; then
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_arm64.zip
+      curl -O -C - https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_arm64.zip
       unzip ANTS_arm64.zip -d ~/
     else
-      curl -O https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_maci64.zip
+      curl -O -C - https://www.nemotos.net/l4n-abis/macOS_2025/ANTS_maci64.zip
       unzip ANTS_maci64.zip -d ~/
     fi
     if ! grep -q '$HOME/ANTS/install/bin' ~/.zprofile; then
@@ -461,6 +461,7 @@
       echo '# ANTs' >> ~/.zprofile
       echo 'export ANTSPATH=$HOME/ANTS/install/bin' >> ~/.zprofile
       echo 'export PATH=$PATH:$ANTSPATH' >> ~/.zprofile
+      echo  >> ~/.zprofile
     fi
 
     ```
